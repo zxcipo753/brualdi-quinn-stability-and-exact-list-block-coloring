@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Stability for the Brualdi–Quinn bound and exact strong edge coloring of bipartite blocks",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Wu, Peiwei",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": [],
+        "role": {
+          "id": "contactperson"
+        }
+      }
+    ],
+    "publication_date": "2026-12-13",
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>Let a and b bound the degrees on the two shores of a finite simple bipartite graph and write P = ab. Excluding approximate complete rectangles and alternating blow-ups of the eight-cycle gives a uniform strict improvement on the fractional strong chromatic index bound P. For sufficiently large min(a,b) the improvement holds for arbitrary lists. The constants are independent of the degree ratio and graph order. Repeated and unused slots in random ordered injections recover the two templates when the weighted gain tends to zero.</p>\n<p>Two sampling orders control the location of the edge weights. This gives a strong coloring with fewer than P colors outside disjoint enlarged blocks, including the crossings and all conflicts witnessed by internal edges. A greedy extraction supplies such a decomposition for fixed tolerances. With block errors chosen after the remainder tolerance and with specified neighborhoods missing a positive fraction of the relevant parts, weighted injections and compatible groups give an ordinary coloring of the whole graph with P colors. Total attachment across blocks is unrestricted.</p>\n<p>A perturbed alternating eight-cycle blow-up with all ideal parts bounded away from zero admits strong coloring from arbitrary P-lists, including chords and examples with more than 2P edges. Concentrated lists permit compatible triples at missing edges. Dispersed lists permit a redistribution of demand by a weighted matching on pairs of links. With no attachment hypothesis, shortened lists suffice on the boundary and the induced remainder for sufficiently small block error. Explicit residual budgets suffice to complete arbitrary P-lists.</p>\n<p>For two complete rectangles with two shared exterior hubs, a prescribed strong coloring of the crossings extends to the product palette precisely when the numbers of colors doubled in the two rectangles agree. A discrepancy of one already violates Hall’s condition.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "strong edge coloring"
+      },
+      {
+        "subject": "Brualdi–Quinn conjecture"
+      },
+      {
+        "subject": "bipartite graph"
+      },
+      {
+        "subject": "induced matching"
+      },
+      {
+        "subject": "fractional strong chromatic index"
+      },
+      {
+        "subject": "list coloring"
+      },
+      {
+        "subject": "stability"
+      },
+      {
+        "subject": "eight-cycle blow-up"
+      },
+      {
+        "subject": "Lovász local lemma"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/brualdi-quinn-stability-and-exact-list-block-coloring/releases/tag/v1.0.0",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementedby"
+        },
+        "resource_type": {
+          "id": "software"
+        }
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "main.pdf"
+  }
+}

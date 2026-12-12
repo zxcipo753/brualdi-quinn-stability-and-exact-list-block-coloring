@@ -1,0 +1,17 @@
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+__pycache__/
+*.pyc
+.DS_Store
+REFEREE_REPORT_LOCAL_ONLY.md
+POSTPUB_REFEREE_REPORT_LOCAL_ONLY.md
+release/
+_scratch/
+_draft_*
+_codex_*
+_referee_*
+*_LOCAL_ONLY*

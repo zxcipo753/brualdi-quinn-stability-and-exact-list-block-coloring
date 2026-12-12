@@ -1,0 +1,3086 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=0.94in,bottom=0.96in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,url}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Stability for the Brualdi–Quinn bound and exact strong edge coloring of bipartite blocks},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Induced matchings, strong list edge coloring and the product of the two degree bounds}}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\csi}{\chi'_s}
+\newcommand{\lsi}{\chi'_{s,\ell}}
+\newcommand{\fsi}{\chi'_{s,f}}
+\newcommand{\EN}{Erd\H{o}s--Ne\v{s}et\v{r}il}
+\newcommand{\BQ}{Brualdi--Quinn}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title{Stability for the \BQ\ bound and exact strong edge coloring of bipartite blocks}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a,b$ bound the degrees on the two shores of a bipartite graph.
+We prove a uniform strict improvement on the fractional strong
+chromatic index bound $ab$ unless the graph contains an approximate
+$K_{b,a}$ or an approximate alternating blow-up of the eight-cycle.
+For large minimum degree bound the improvement holds for arbitrary
+lists. The saving is independent of the degree ratio. Two orders of
+sampling give a strong coloring with fewer than $ab$ colors outside
+enlarged dense blocks, including all conflicts witnessed inside them.
+We give sufficient attachment conditions for completion with exactly
+the product budget. For a perturbed eight-cycle blow-up with all ideal
+parts bounded away from zero we prove the list bound $ab$, even when
+there are more than $2ab$ edges. We also color the boundary from
+shortened lists and give residual conditions for completion. On two
+rectangles sharing two exterior vertices we characterize extendibility
+by an equality between counts of repeated colors.
+\end{abstract}
+
+\noindent\textit{Mathematics Subject Classification (2020).}
+Primary 05C15. Secondary 05C70, 05D40.
+
+\smallskip
+\noindent\textit{Keywords.} Strong chromatic index, induced matching,
+bipartite graph, list coloring, stability, Lov\'asz local lemma.
+
+\section{Introduction}\label{sec:intro}
+
+A complete bipartite graph $K_{b,a}$ needs a different strong color
+on each of its $ab$ edges. There is a second way to exhaust the same
+budget. In a suitable blow-up of an eight-cycle there are $2ab$ edges
+and each color can be used at most twice. Our first question is whether
+a graph that nearly exhausts the fractional budget must contain an
+approximation to one of these two graphs. Our second is what happens
+when several such subgraphs exchange edges with the rest of the graph.
+Even a boundary colored with very few colors can prevent extension.
+
+Throughout, $G=(A,B,E)$ is a finite simple bipartite graph,
+$\Delta_A(G)\le a$, $\Delta_B(G)\le b$, where $a,b$ are positive
+integers. Put $P=ab$, and put $k_v=a$ on $A$ and $k_v=b$ on $B$.
+We call vertices of $A$ \emph{centers} and vertices of $B$ \emph{leaves},
+irrespective of their degrees. Edges \emph{conflict} if they meet or
+if an edge joins their endpoints. Otherwise they are \emph{compatible}.
+A strong coloring partitions the edges into induced matchings, or
+equivalently colors $L(G)^2$ properly. On a support $F\subseteq E$
+we always use $L(G)^2[F]$. An edge outside $F$ can witness a conflict.
+
+Write $\csi(G)$ for the least number of colors, $\lsi(G)$ for the
+least list length sufficient for every assignment of lists, and
+$\fsi(G)$ for the minimum total nonnegative weight on induced matchings
+covering each edge to weight at least one. Brualdi and Quinn
+Massey~\cite{bq} conjectured $\csi(G)\le P$, strengthening the
+bipartite maximum-degree conjecture of Faudree, Gy\'arf\'as, Schelp
+and Tuza~\cite{fgst,fgst2}. The corresponding list question asks
+whether $\lsi(G)\le P$. \emph{Both unrestricted questions remain open,
+including the balanced case $a=b$ and the bounded-ratio regime.}
+We give no counterexample to either bound.
+
+\subsection{Background and the two extremal graphs}
+
+The two shapes already occur in an unweighted extremal theorem.
+Faudree, Gy\'arf\'as, Schelp and Tuza~\cite[Theorems 1 and 2]{fgst}
+showed that a bipartite graph of maximum degree $\Delta$ with no
+induced matching of size $k+1$ has at most $k\Delta^2$ edges.
+At equality, apart from isolated vertices, the components are
+$K_{\Delta,\Delta}$ and $\Delta$-regular blow-ups of $C_8$, contributing
+one and two respectively to $k$. A fractional bound must control
+\emph{every} distribution of weight on the edges. Such a distribution
+may be supported on a small part of a very large graph. There is then
+no near equality assumption on the number of edges of the graph.
+
+Nakprasit~\cite{nak} proved the product bound for side bounds
+$2,\Delta$. For $3,\Delta$, Bensmail, Lagoutte and Valicov~\cite{blv}
+obtained $4\Delta$ and Huang, Yu and Zhou~\cite{hyz} obtained
+$3\Delta$. For a different restriction, Bensmail, Bonamy and
+Hocquard~\cite{bbh} studied sparsity at maximum degree four.
+At large degrees Hao, Yang and Yu~\cite{hyy} obtained $1.676P$ for
+large $P$, and Davey, Hurley, de Joannis de Verclos, Kang and
+Volec~\cite{dhjkv} used local flag algebras to obtain, in particular,
+$1.6255\Delta^2$ for bipartite graphs of sufficiently large maximum
+degree $\Delta$.
+
+Luo, Yu and Zhou~\cite{lyz} proved $\fsi(G)\le P$ and
+$\csi(G)\le(1+o(1))P$ as $\max(a,b)\to\infty$. Their ordered
+injection into slots~\cite[Lemma 2.3]{lyz} is our starting observation.
+The asymptotic list bound in the same range was obtained
+in~\cite{asym}. Here we need to detect a strict gain and preserve it
+when assigning colors locally. The rounding uses the local lemma
+of Erd\H{o}s and Lov\'asz~\cite{el} and Hall's theorem~\cite{hall}. Lu and
+Feng~\cite{lf} proved the
+product bound for biregular graphs of density greater than $1/2$
+by studying the graph of compatible pairs. The cycle examples here
+have density exactly $1/2$ before perturbation. Adnan and
+Wang~\cite{aw} studied a bipartite bound in terms of the maximum
+adjacent degree sum, or Ore-degree, including its fractional and
+asymptotic forms. The list and correspondence results
+in~\cite{pwl,pwd} concern the \EN\ problem at large Ore-degree.
+Even knowing that adjacent degrees sum to at most $a+b$ leaves
+the product $ab$ undetermined.
+
+\subsection{Copies, blocks and local choices}\label{sec:definitions}
+
+We normalize sizes by shore and by the product as follows.
+\[
+ \|U\|=|U|/b\quad(U\subseteq A),\qquad
+ \|U\|=|U|/a\quad(U\subseteq B),\qquad
+ \|F\|=|F|/P\quad(F\subseteq E).
+\]
+The same edge unit applies to missing pairs. The unit on the shore
+of $v$ is $P/k_v$ and the opposite unit is $k_v$. For a vertex in
+a part, its intended neighbors comprise the adjacent parts of the
+template. Parts are disjoint and a link consists of all pairs between
+consecutive parts.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Template & Ideal sizes starting in $A$ & Intended links\\
+\midrule
+Rectangle & $1,1$ & one complete link\\
+Cycle & $1-d,t,d,1-t,1-d,t,d,1-t$ & cyclic, modulo eight\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $0<d,t<1$. Every intended neighborhood has ideal size one.
+On the exact cycle, edges of an induced matching come from links at
+pairwise cyclic distance at least three, so there are at most two.
+Opposite links have equal counts and can be paired bijectively.
+The total edge count is $2P$ by summing over the center parts.
+Thus both exact templates attain $P$ even fractionally.
+
+An \emph{$\eps$-copy} has each part within $\eps$ of its ideal size
+and at most $\eps P$ missing intended pairs in total. Extra edges are
+allowed. A \emph{vertexwise $\eta$-block}, or simply an \emph{$\eta$-block},
+has the size errors at most $\eta$ and each vertex $v$ misses at most
+$\eta k_v$ intended neighbors. A minimum ideal cycle size $\rho$
+means $\min(d,1-d,t,1-t)\ge\rho$. We call present intended edges
+\emph{ordinary edges}, missing intended pairs \emph{holes}, and other
+edges within a block \emph{chords}. A \emph{crossing} has exactly one
+end in a given block. An edge between two blocks is a single crossing
+incident with both. The remainder $Z$ consists of the vertices outside
+the specified blocks. Saying the remainder contains no copies refers
+to $G[Z]$ with the original bounds $a,b$.
+
+An \emph{offer} for one color is a nonnegative vector $(z_{xy})_{xy\in E}$
+with $\sum_{y\sim x}z_{xy}\le1$ at each center $x$. Edges with positive
+offers at different centers must be compatible. A random construction
+has \emph{bounded radius} if each output is a function of independent
+vertex seeds in a ball of fixed radius about its edge. The radius may
+depend on the stated tolerances. Deterministic data may depend on the
+whole graph.
+
+\subsection{Main results}
+
+\begin{theorem}[Uniform stability]\label{thm:gap}
+For every $\eps>0$ there are $\gamma,\gamma'>0$ and $M<\infty$
+depending only on $\eps$ with the following properties whenever $G$
+contains neither kind of $\eps$-copy.
+\begin{enumerate}
+\item A bounded-radius random induced matching contains each edge
+with probability at least $(1+\gamma)/P$. In particular
+$\fsi(G)\le P/(1+\gamma)$.
+\item If $a\ge b$, there are bounded-radius random offers with
+$z_{xy}\le M/a$ and $\E z_{xy}\ge(1+\gamma)/P$ on every edge.
+\item For sufficiently large $\min(a,b)$,
+$\lsi(G)\le\fl{(1-\gamma')P}$.
+\end{enumerate}
+\end{theorem}
+
+The first two assertions hold for all degree bounds. The constants
+are existential. In particular the theorem gives no comparison
+between the saving and the number of vertices one might have to
+remove to obtain uniform control of missing degrees.
+
+\begin{theorem}[Exterior coloring in the full host]\label{thm:host}
+Let $a\ge b$, $\eps>0$ and $0<\sigma<1/10$. Start with disjoint
+$(\sigma/100)$-blocks. Enlarge them disjointly, each added vertex
+$v$ having at least $k_v/2$ neighbors in its original block.
+For an original leaf $y$ let $T_y$ be its intended center parts
+taken together, before enlargement. Assume
+\begin{equation}\label{eq:separate}
+ \|N(z)\cap T_y\|\le 1-\sigma
+ \quad\text{for every leaf $z$ outside the enlarged block of $y$.}
+\end{equation}
+Suppose that the remainder after enlargement contains neither kind
+of $\eps$-copy. There is a $\gamma=\gamma(\eps,\sigma)>0$ such that
+for all sufficiently large $\min(a,b)$ the support
+\[
+ F=E\setminus\bigcup_C E(G[C]),\qquad C\text{ ranging over the enlarged blocks},
+\]
+admits a strong coloring in $G$ with at most $\fl{(1-\gamma)P}$ colors.
+\end{theorem}
+
+Here $\eps$ and $\sigma$ are independent. Corollary~\ref{cor:extract}
+chooses absolute constants for which every host admits such a
+partition. For exact completion we use the following different
+condition. For a block $C$ and a set $S$ of outside vertices on
+one shore, write $N(S)=\bigcup_{z\in S}N(z)$. Say that $S$
+\emph{misses $\tau$ in $C$} if $\|U\setminus N(S)\|\ge\tau$ for the
+opposite part $U$ of a rectangle, or for each of two opposite parts
+on the other shore of a cycle. Among the four parts on that shore,
+this last condition is equivalent to forbidding two parts at distance
+two both with less than $\tau$ missed.
+
+\begin{theorem}[Exact ordinary completion]\label{thm:ordinary}
+Fix $0<\rho\le1/2$, $0<\tau<\rho/10$ and $\eps>0$. There are
+$\eta=\eta(\rho,\tau,\eps)>0$ and $d_0$ such that $\csi(G)\le P$
+if $\min(a,b)\ge d_0$ and the following hold.
+\begin{enumerate}
+\item Disjoint $\eta$-blocks with minimum ideal cycle size $\rho$
+leave a remainder $Z$ containing neither kind of $\eps$-copy.
+\item For each block $C$, every singleton outside $C$ misses $\tau$
+in $C$. So does every pair of distinct same-shore vertices in $Z$
+that both have neighbors in a common rectangle different from $C$.
+\end{enumerate}
+\end{theorem}
+
+There is no cap on total attachment across blocks, on exterior degree
+sums beyond the original degree bounds, on $a/b$, on the number of
+blocks or on graph order. A vertex can meet half of each of two
+near-rectangles. The pair condition concerns the \emph{union} of two
+neighborhoods. Proposition~\ref{prop:hubs} explains its role.
+
+\begin{theorem}[Arbitrary lists on a perturbed cycle]\label{thm:cycle}
+For $0<\rho\le1/2$ there exist $\eta=\eta(\rho)>0$ and $d_0(\rho)$
+such that if $\min(a,b)\ge d_0(\rho)$ and $G$ is a single cycle
+$\eta$-block with minimum ideal part size $\rho$, then $\lsi(G)\le P$.
+All chords are included and there is no edge-count restriction.
+The same holds for disjoint unions of such graphs.
+\end{theorem}
+
+For instance, take eight parts of size $n+1$, delete a perfect
+matching on every consecutive link, and set $a=b=2n$. The missing
+degree is two at every vertex and the size errors are $1/(2n)$.
+There are $8n(n+1)>2P$ edges. Even for a common palette, some color
+has to serve three or more edges.
+
+\begin{theorem}[Lists across the boundary]\label{thm:list}
+Fix $\eps>0$ and $0<\rho\le1/2$. There is a $\zeta=\zeta(\eps)>0$
+such that for sufficiently small $\eta=\eta(\eps,\rho)>0$ and
+sufficiently large $\min(a,b)$, hypothesis~1 of
+Theorem~\ref{thm:ordinary} alone guarantees a strong coloring in $G$
+of $E(G[Z])$ and all crossings together from arbitrary lists of size
+$\fl{(1-\zeta)P}$.
+
+For lists of size $P$ on all edges, let $t$ count crossings at a
+block $C$, let $d_v=|N(v)\setminus C|$ for $v\in C$, and put
+\begin{equation}\label{eq:k}
+ k=P-t-\max_{uv\in E(G[C])}(d_v k_u+d_u k_v).
+\end{equation}
+Then $\lsi(G)\le P$ if at every rectangle the internal edges partition
+into at most $k$ singletons or compatible pairs, and at every cycle
+with $M$ holes there are at most $2k+10M$ internal edges including chords.
+\end{theorem}
+
+\subsection{Plan of the proofs}
+
+In Sections~\ref{sec:slots}--\ref{sec:recover} we sample both shores.
+A small perturbation of the order allows us to pass from a weighted
+edge to a uniform neighbor. Repetitions of slots force approximate
+nesting of neighborhoods. A second experiment asks which slots are
+still unused when a leaf sees just one primary center. Its answer
+determines the remaining parts of a cycle. Section~\ref{sec:local}
+turns this rigidity into local offers and proves Theorem~\ref{thm:gap}.
+For Theorem~\ref{thm:host}, Section~\ref{sec:reverse} adds an order on
+the opposite shore to keep the recovered parts in the remainder.
+
+For completion the key issue is how many internal positions remain
+available to each color. Sections~\ref{sec:spread}--\ref{sec:assign}
+combine control of prescribed exterior colors with a construction of
+compatible groups of edges. Section~\ref{sec:listscycle} treats a
+cycle with arbitrary lists. The two cases there depend on how many
+lists are close to a single palette. Section~\ref{sec:boundary} proves
+Theorem~\ref{thm:list} by reserving choices locally at each crossing.
+We conclude with the order of the parameters and exact extension
+obstructions in Section~\ref{sec:limits}.
+
+\section{A weighted experiment on a biregular graph}\label{sec:slots}
+
+The order of the centers serves two purposes. It determines ownership
+of the leaves and it leaves room for changes to the matching.
+We first arrange that degree deficiencies cannot themselves cause
+a bias in the order.
+
+\begin{lemma}[Completion]\label{lem:completion}
+One may attach trees at the deficient vertices of $G$ to any specified
+depth and embed the result as an induced subgraph of an
+$(a,b)$-biregular graph. The latter consists of copies of the padded
+graph and additional edges. No edge of a tree or additional edge is
+on a four-cycle. For each $\eps>0$ there exist $\eps_0>0$ and a degree
+threshold, uniform in the depth, with the following property.
+If an induced remainder in $G$ contains neither kind of $\eps$-copy,
+the union of its replicas and all new vertices contains neither kind
+of $\eps_0$-copy in the completion.
+\end{lemma}
+\begin{proof}
+Fill each missing incidence with a new neighbor and continue at the
+new vertices up to the required depth. Denote the resulting shores
+again by $A,B$. Pad by isolated vertices so that $a|A|=b|B|$. Pair up all missing
+incidences on opposite shores, labeling the pairs $1,\dots,m$. Make cyclically
+indexed copies, and for label $i$ join its center in copy $j$ to its leaf in copy
+$j+5^i$, modulo $5^{m+2}$. If there are no deficits keep just the original. This
+gives a simple $(a,b)$-biregular graph. No new edge lies on a four-cycle. Indeed the
+signed shifts must cancel label by label, by the choice of base and modulus. A single
+canceling pair with two old edges would traverse the same edge twice. With four new
+edges the signs alternate, so some consecutive pair cancels and again repeats an
+edge.
+Indeed, the shift sum around a four-cycle has absolute value below
+the modulus, and its largest nonzero base-five term cannot be
+canceled by the smaller terms. A repeated label with opposite signs
+and a common endpoint would use the same edge, since that incidence
+was paired only once.
+
+Suppose the last assertion fails with $\min(a,b)\to\infty$ and
+errors tending to zero. Pass to limiting part sizes. If a cycle
+part vanishes, its complementary part tends to size one and the
+two neighbors of that part together tend to size one. They give
+a rectangle with vanishing error. On the remaining positive links
+remove vertices with missing degree exceeding the square root of
+the error times their bound. Summing missing incidences shows that
+only a vanishing normalized size is removed, and all remaining
+vertices miss $o(1)$ of their intended neighbors. On each link,
+two vertices on one side then have many common neighbors.
+Every surviving edge lies on a four-cycle within its link, by
+taking another neighbor of one end and then a second common
+neighbor. The links together are connected. Thus the surviving
+copy lies in a single original remainder, a contradiction.
+\end{proof}
+
+\subsection{Ownership, slots and additions}\label{sec:forward}
+
+For the next three sections $G$ is $(a,b)$-biregular.
+Fix a large integer $C$ and put
+\[
+ L=\lceil e^{12C}\rceil,\quad D=\lceil(1+e^{-2C})L\rceil,\quad
+ J=\lceil e^{4C}\rceil,\qquad \upsilon=e^{-2C/3}.
+\]
+We work along sequences with $C\to\infty$ and $\min(a,b)\ge e^{40C}$.
+All unqualified asymptotic estimates in these sections refer to
+such sequences. Let $w$ be a probability vector on $E$ and write
+$W_y=\sum_{x\sim y}w_{xy}$. The following choices use independent
+vertex seeds. Random orderings, injections and subsequent choices
+at the same vertex use independent coordinates of its seed.
+
+\paragraph{The order.}
+Sample each center as primary with probability $C/b$. A primary belongs to the prefix
+$R$ with probability $1/C$. Independently give every center a reserve flag with
+probability $1/b$. Only nonprimary centers with the flag can act as reserves.
+Process $R$ first. Write $I_y=\ind_{\{N(y)\cap R=\varnothing\}}$ and
+\[
+       H_x=\sum_{y\in N(x)} I_y(w_{xy}-W_y/b),\qquad
+       g_x=\frac{(H_x)_+}{(H_x)_++\upsilon/|A|}.
+\]
+  A nonprefix primary is promoted with probability $\upsilon g_x/(C-1)$. Process promotions next and the remaining primaries last. Within each of these three phases use independent uniform priorities. Equivalently give every nonprefix primary an independent time in $[1,C]$ before the promotion test, keeping this ordering within its phase. Give prefix centers independent times in $[0,1]$.
+
+\paragraph{The incidence tests.}
+Mark each leaf independently with probability $L/a$. For size tests call a primary or
+a flagged center sampled. First ignore marks on leaves with more than $J$ sampled
+neighbors. Of the remaining marked leaves retain a leaf if none of its sampled
+neighbors sees more than $D$ of these remaining marks. Thus the incidence graph on
+sampled centers and retained leaves has degrees bounded by $D,J$.
+
+\paragraph{The ordered injection.}
+A retained leaf with a primary neighbor is owned by the first such neighbor. At a
+primary center assign its owned leaves uniformly injectively to the $D$ slots,
+avoiding slots assigned to earlier owned leaves in its neighborhood. There are enough
+slots by the degree test. In each slot the owner edges form an induced matching. An
+earlier center misses any leaf owned later and the later center avoids the earlier
+slots it sees.
+This is the injection argument of Luo, Yu and
+Zhou~\cite[Lemma 2.3(a)]{lyz}. In detail, the number of owned leaves
+plus the number of distinct forbidden slots is at most the number
+of retained neighbors, which is at most $D$. All joins used in this
+test are edges of the host.
+
+\paragraph{Two ways to use a vacant slot.}
+Keep slot~1. Its expected weight equals the average over the slots
+by permutation symmetry. Give every primary an independent fair bit.
+Both of the following rules test the slot \emph{before} either rule
+makes additions.
+\begin{enumerate}
+\item A primary $x$ with bit one seeing no leaf assigned slot~1 may
+add $xy$ if $y$ is retained, has $x$ as its only primary neighbor
+and has no flagged neighbor.
+\item A nonprimary flagged $x$ seeing no leaf assigned slot~1 may
+add $xy$ if $y$ is retained, has no other flagged neighbor and has
+exactly one primary neighbor $u$, whose bit is zero and who owns
+no leaf in slot~1.
+\end{enumerate}
+Each eligible center chooses uniformly among its eligible leaves
+when there are any, at most $D$ in number. The test at $x$ rules
+out joins to old leaves in the slot. The only primary that could
+meet the new leaf is unused there. Two additions of the same kind
+are compatible by uniqueness. Between the two kinds, the flag
+exclusion rules out one join and the opposite bit requirements
+rule out the other. Write $p_e(w)$ for the resulting marginal.
+
+\begin{lemma}[Retention estimates]\label{lem:retain}
+Given a bounded number of specified marks and sampling states, a
+specified marked leaf is discarded with probability $o(e^{-3C})$.
+At a bounded number of specified sampled centers, counts of retained
+neighbors in prescribed subsets of their neighborhoods, divided by
+$D$, differ from the normalized sizes of those sets by $o(1)$ in
+probability.
+\end{lemma}
+\begin{proof}
+Indeed the number of other sampled neighbors has mean at most $C+1$. The binomial
+upper bound $(e(C+1)/k)^k$ at $k=J-O(1)$ suffices. Given at most $J$ sampled
+neighbors, use a union bound over them. Each sees at most a bounded constant plus a
+binomial of mean at most $L$. The upper tail at excess $e^{-2C}L/2$ is at most
+$\exp(-e^{-4C} L/12)$ by the exponential moment bound for binomials. The same
+estimates apply when other centers on one prescribed neighborhood are required to be
+nonsampled or nonprimary and flags are suppressed. In particular the estimate holds
+conditionally for any specified eligible root. These bounds also show that at any
+fixed finite number of specified sampled centers, the number of retained neighbors in
+any fixed sets of leaves, divided by $D$, differs from their normalized sizes by
+$o(1)$ in probability. Use variance at most $L$ before discarding and Markov's
+inequality for the discarded count. The sets can be specified by the graph and by the
+identities of the finitely many centers. This is a statement about a fixed number of
+statistics, with no union bound over the graph.
+For the tail bounds used here and below, if independent summands
+in $[0,1]$ have sum $X$ of mean $\mu$, convexity on $[0,1]$ gives
+$\E e^{sX}\le\exp(\mu(e^s-1))$ for real $s$.
+Markov's inequality with $s=\log(1\pm u)$ gives upper and lower
+tails at relative deviation $0<u<1$ of at most $e^{-\mu u^2/3}$
+and $e^{-\mu u^2/2}$, respectively, by integrating
+$\log(1+u)\ge u-u^2/2$ and $-\log(1-u)\ge u$.
+For $k>\mu$ take $s=\log(k/\mu)$ to obtain $(e\mu/k)^k$.
+\end{proof}
+
+\subsection{The effect of changing the order}\label{sec:perturb}
+
+We shall prove that a sequence with
+\begin{equation}\label{eq:tight}
+                   P\sum_e w_e p_e(w)\le 1+o(e^{-C})
+\end{equation}
+contains copies with errors tending to zero on a subsequence.
+The next estimate supplies two tests for this assertion.
+
+\begin{lemma}\label{lem:promotion}
+For every $w$ one has $P\sum_e w_ep_e(w)\ge1-O(e^{-C})$.
+Under \eqref{eq:tight},
+\begin{equation}\label{eq:gain}
+ \E\sum_x |H_x|=o(1),\qquad
+ P\,\E[\text{weight of all additions}]=O(e^{-C}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Before discards, the expected owner weight summed over all leaves and multiplied by
+$b$, ignoring the leaf marks, is at least
+\begin{equation}\label{eq:owner}
+ 1-(1-C/b)^b+\frac{\upsilon}{3}\E\sum_x |H_x|-O(\upsilon^2+\upsilon e^{1-C}).
+\end{equation}
+Without promotions, symmetry gives the first term. Condition on $R$. At an unhit leaf
+the $b$ neighbors now have sampling probability $(C-1)/(b-1)$. Conditional on $R$
+they are independent, with promotion probabilities $\upsilon g_x/(b-1)$. Moving a
+specified promoted $x$ first replaces the original owner weight by $w_{xy}$. Given
+that $x$ was sampled, its probability of being the original first is
+\[
+ s=\frac{1-(1-(C-1)/(b-1))^b}{b(C-1)/(b-1)} .
+\]
+Conditional on a different original owner, that owner is uniform among the other
+neighbors. Thus the expected improvement for this one move, conditional on its
+promotion, is $(1-s)b(w_{xy}-W_y/b)/(b-1)$. Here $s$ is independent of $x,y,R$ and
+$s=O(1/C)$.
+
+Summing the single moves incurs error $O(\upsilon^2 W_y/b)$ at a leaf. Indeed the
+promoted weights counted when there are two or more promotions have this bound by
+independence. For the old owner's weight, condition on the original owner being a
+particular neighbor. The sampled count $k$ then has the binomial law conditioned on
+nonemptiness, since each neighbor has probability $1/b$ of being first given any
+positive count. The expected number of ordered pairs of promotions is at most
+$\E[k(k-1)\mid k>0](\upsilon/(C-1))^2=O(\upsilon^2)$. The probability of that
+particular owner is at most $1/b$. This bounds the overcount of the old weight as
+well.
+
+Finally $\sum_x H_x=0$ and $\sum_x g_xH_x\ge\frac12\sum_x |H_x|-\upsilon$. The
+coefficient of $\sum_x g_xH_x$ after normalization is $\upsilon(1-s)b^2/(b-1)^2$,
+from multiplying the single-move gain by the promotion probability and by $b$. This
+gives \eqref{eq:owner} for large $C$.
+
+The factor from marking and slot choice is $L/D=1-O(e^{-2C})$. Multiply the lower
+bound in \eqref{eq:owner} by this factor. Its right side is bounded since
+$\sum_x|H_x|\le2$. The discard error after normalization is at most $O(C)o(e^{-3C})$,
+by conditioning on the primary center and leaf mark and bounding the chance of
+receiving a given slot by $1/D$. Thus the lower bound is
+$1-O(e^{-C})$ even before the additions, since
+$\upsilon^2=o(e^{-C})$. Under \eqref{eq:tight}, the nonnegative gain
+from additions and the term proportional to
+$\upsilon\E\sum_x|H_x|$ are together $O(e^{-C})$. Now $e^{-C}=o(\upsilon)$
+gives \eqref{eq:gain}, with absolute constants.
+\end{proof}
+
+\begin{lemma}[Change of root measure]\label{lem:transfer}
+Under \eqref{eq:tight} put $\mu(x,y)=W_y/b$ for $xy\in E$.
+At $x$ specify a bounded number of sets of centers of bounded
+normalized size. The sets may depend on $x$ and on independent
+auxiliary choices made given $x$, such as uniformly sampled leaves
+in $N(x)$. Form the disjoint cells of their union. For a fixed
+continuous function of the normalized cell sizes and of their
+intersection sizes with $S=N(y)$, multiplied by any uniformly
+bounded coefficient depending on $x$ and the auxiliary choices,
+the expectations under $w$ and $\mu$ differ by $o(1)$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:gain}, $\E\sum_{xy}(w_{xy}-\mu(x,y)) I_y f(x,R)=o(1)$
+for every uniformly bounded test $f$, also after averaging over
+the auxiliary choices.
+On each disjoint cell $T$ use the factor $(1-q_T)^{|R\cap T|}$, $0\le q_T\le1$, with
+$0^0=1$. Its product with $I_y$ has expectation
+\[
+             (1-1/b)^b\prod_T(1-q_T/b)^{|T\setminus S|}.
+\]
+These converge uniformly to $e^{-1}\prod_T \exp(-q_T |T\setminus S|/b)$. Linear
+combinations approximate polynomials by finite differences at zero, uniformly on the
+bounded box. Polynomials approximate continuous functions there, for instance by the
+Bernstein polynomials and the binomial variance bound. Known cell sizes can be
+included among the other bounded arguments. The conclusion holds also for bounded
+coefficients varying with the instance.
+\end{proof}
+
+\section{Two tests at a distinguished leaf}\label{sec:tests}
+
+Assume \eqref{eq:tight} throughout this section. At an edge $xy$
+put $S=N(y)$. For two leaves $z,z'$ at $x$, compare the parts of
+their neighborhoods outside $S$. If neither contains most of the
+other, two early owners can use the same slot at $x$. Each repetition
+frees a slot for a primary addition.
+
+\begin{lemma}[Nesting]\label{lem:nesting}
+Let $z,z'$ be independent uniform neighbors of $x$ and put
+\[
+ Q(x,y)=\E_{z,z'\in N(x)}
+    \|N(z)\setminus(S\cup N(z'))\|\,
+    \|N(z')\setminus(S\cup N(z))\|.
+\]
+Then
+\begin{equation}\label{eq:nest}
+                         \E_\mu Q=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Condition on a marked $y$ with $x$ its unique primary, $x$ outside the prefix, no
+flag at $S$, and bit one at $x$. Since every other vertex of $S$ is nonprimary, the
+probability of this event is at least $c(L/a)(C/b)e^{-C}$ for an absolute $c>0$. With
+probability $1-o(1)$ the leaf is retained. The fraction of slots free at $x$ is at
+least the number of repeated slots among earlier leaves at $x$, counting all
+occurrences after the first, divided by $D$. Indeed at most $D$ of its leaves are
+retained and no later owner takes any of them. If $F_{xy}$ counts the free fraction
+as zero upon discard of $y$, the uniform choice among at most $D$ candidates
+contributes at least $c(L/D)C e^{-C}\E_w\E[F_{xy}\mid\text{event above}]$ to the
+normalized weight in \eqref{eq:gain}, by slot symmetry. Thus the $w$-average
+conditional expected free fraction is $O(1/C)$.
+
+If $Q(x,y)\ge q>0$ for fixed $q$, consider ordered centers $v,w'$ outside $S$. Write
+\[
+ Z=N(x)\cap(N(v)\setminus N(w')),\qquad
+ Z'=N(x)\cap(N(w')\setminus N(v)).
+\]
+Summing $\|Z\|\|Z'\|/b^2$ over these pairs gives $Q$. Require $v,w'$ in prefix
+intervals $[0,h],[h,2h]$, respectively, for a fixed small $h>0$. The probability is
+$h^2/b^2$ for each pair. We distinguish two ranges of overlap.
+
+\smallskip
+\noindent\emph{Large overlaps.}
+Suppose the pairs with $\|N(v)\cap N(w')\|\ge 1/4$ contribute at least $q/2$. Each
+fixed $w'$ has at most $4b$ such partners. Since $\sum_{w'}\|N(x)\cap N(w')\|=b$,
+pairs with $\|Z\|<\xi$ contribute at most $4\xi$, and likewise for $Z'$. Take
+$\xi=q/64$. There remain at least $q b^2/4$ pairs with both factors at least $\xi$.
+For any such forced pair, with probability at least $1/2$, $v$ owns at least $\xi
+D/2$ leaves of $Z$, $w'$ owns that many of $Z'$, and fewer than $\xi D/4$ leaves at
+$w'$ were taken earlier by centers other than $v$. Here and below we take $h$
+sufficiently small depending on $q$. Indeed the expected fraction hit by other
+centers of times at most $2h$ is at most $2h$ by a union bound at a leaf, and
+Lemma~\ref{lem:retain} applies.
+
+At least $\xi D/4$ slots of the first group are free at $w'$. Uniform injection at
+$w'$ gives at least $\xi^2 D/8$ expected repetitions at $x$. For disjoint events in
+the sum over forced pairs, require no other center from the union of the two sets of
+possible partners in these intervals. Their total size is at most $2b/\xi$, since
+each sees at least $\xi$ of $N(x)$. The extra failure probability is at most
+$4h/\xi$. This gives a positive lower bound for the expected repeated fraction.
+
+\smallskip
+\noindent\emph{Small overlaps.}
+Otherwise pairs with overlap below $1/4$ contribute at least $q/2$. Count individual
+choices $z\in Z,z'\in Z'$ for each such pair, requiring marks at both. Conditional on
+the times and marks specified, with probability at least $1/2$ the following hold
+before the injections. Both leaves are retained, $z$ is seen by no other center of
+time at most $2h$, $z'$ is owned by $w'$, and at least $D/2$ retained leaves at $v$
+are seen by no other center of time at most $2h$. Also, at $x$ and $w'$ separately,
+at most $D/16$ retained leaves have an owner preceding $w'$ other than $v$. The
+forced overlap costs at most $1/4$ at $v$. Other hits through that time cost at most
+$2h$ per leaf. The stated bounds follow by Lemma~\ref{lem:retain} and Markov's
+inequality.
+
+Consider the group at $v$ seen only by $v$ among centers through time $2h$.
+Conditional on the set of slots of this group and on all assignments outside the
+group up to just before $w'$, its bijection to those slots remains uniform. A
+permutation on the group cannot affect the intervening injections, since their
+centers see none of the group. Thus with probability at least $1-2(D/16)/(D/2)$ the
+slot at $z$ is free at $w'$ and has no previous occurrence at $x$ other than $z$.
+Other leaves at $v$ get distinct slots. Given this, the chance that $z'$ takes that
+slot is at least $1/D$. Every counted success is a second occurrence and has a unique
+first occurrence, hence no overcount.
+
+There are at least $qa^2b^2/2$ choices, each with time and mark factor
+$(h/b)^2(L/a)^2$. Dividing the resulting expected count by $D$, the lower bound is at
+least
+\[
+ \frac{qa^2b^2}{2}\frac{h^2L^2}{a^2b^2}
+ \cdot\frac12\cdot\frac34\cdot\frac1{D^2}.
+\]
+This is bounded away from zero. In both ranges the conditional free fraction would
+therefore have positive mean on $Q\ge q$, forcing $w\{Q\ge q\}=o(1)$ for every fixed
+$q>0$.
+
+Thus $\E_w Q=o(1)$. The change of measure in Lemma~\ref{lem:transfer} applies to the
+two differences, giving \eqref{eq:nest}.
+\end{proof}
+
+\subsection{A single primary and a reserve}\label{sec:reserve}
+
+Nesting gives little information on a large set of leaves with
+almost identical neighborhoods. A reserve at $x$ can test which
+slots a different primary has left unused. We allow the time of
+that primary to vary up to $K$. The factor of order $K$ in the
+probability of the test will make the mean vacancy arbitrarily small.
+
+Set $h(y,z)=\|N(y)\setminus N(z)\|$, a symmetric pseudometric on this biregular
+graph. For fixed $K\ge2$ and $C>K$, condition on the following event at $xy$.
+\begin{itemize}
+\item The center $x$ is a nonprimary reserve, $y$ is marked, and no other center at
+$y$ has a reserve flag.
+\item Exactly one primary $u$ occurs in $S=N(y)$, chosen uniformly from
+$S\setminus\{x\}$. It is a nonprefix primary with time in $[1,K]$ and bit zero.
+\end{itemize}
+The second requirement uses its time before promotion. Conditional on these events
+all primary samples and times outside $S$ have their ordinary distribution. Write
+$f_K(x,y)$ for the conditional expected fraction of slots unused at $u$ and
+unassigned to any leaf at $x$, counted as zero if $y$ is discarded. The conditioning
+event has probability at least $c b^{-1}(L/a) (K-1)e^{-C}$ for some absolute $c>0$.
+The reserve rule and \eqref{eq:gain} imply
+\begin{equation}\label{eq:reserve}
+                         \E_w f_K\le c_1/K.
+\end{equation}
+Indeed, each such slot is usable for an addition of $xy$ with
+conditional probability at least $1/D$ if it is the chosen slot.
+Multiplication by $P$ gives a lower bound of
+$c(L/D)(K-1)e^{-C}\E_w f_K$ on the scaled weight of additions.
+Here and below the bound for a fixed $K$ is used on sufficiently
+large members of the sequence.
+
+Hereafter take $K_j=4^j$ for $j\ge1$, $r_j=K_j^{-3}$. Define
+\[
+ m_j(x,y)=\min_{y'\in N(x),\ h(y,y')\le2r_j} f_{K_j}(x,y'),
+ \qquad T_j(x,y)=\E_{z\in N(x)}(1-h(y,z)/r_j)_+ .
+\]
+For every fixed $j$,
+\begin{equation}\label{eq:measure}
+                  \E_\mu[T_j m_j]\le c_1/K_j+o(1).
+\end{equation}
+In Lemma~\ref{lem:transfer} use the coefficient $\min_{y'\in N(x),\,h(z,y')\le r_j}
+f_{K_j}(x,y')$ and the triangular factor in $T_j$, with $z$ sampled as an auxiliary
+leaf. On its support this coefficient lies between $m_j(x,y)$ and $f_{K_j}(x,y)$.
+Thus the expectation under $\mu$ bounds the left side of \eqref{eq:measure} from
+above, whereas under $w$ it is bounded by \eqref{eq:reserve}. This argument uses
+continuity only of the triangular factor.
+
+\begin{lemma}[Choice of the root]\label{lem:root}
+There is a sequence of roots $y$ such that, with $S=N(y)$,
+\begin{equation}\label{eq:root}
+ \E_{x\in S} Q(x,y)=o(1),\qquad
+ \E_{x\in S} T_j(x,y)m_j(x,y)\le c_2\,2^{-j}
+\end{equation}
+eventually for each fixed $j$. We can in addition require any fixed
+finite collection of nonnegative functions of $y$ of vanishing
+$W$-mean to tend to zero at the chosen roots.
+\end{lemma}
+\begin{proof}
+The expected sum of the second quantities times $2^j$ up to a cutoff tending to
+infinity sufficiently slowly is bounded by \eqref{eq:measure}, since $\sum_j
+2^j/K_j=1$. By Markov's inequality the sum is bounded by a fixed constant on a set of
+$W$-measure at least $1/2$. By \eqref{eq:nest} and Markov's inequality, the first
+test and the additional tests hold with vanishing thresholds on a set of measure
+$1-o(1)$. Intersect the two sets.
+\end{proof}
+
+Pass to a subsequence on which the distribution of $h_z=h(y,z)$ for $x$ uniform in
+$S$ and $z$ uniform in $N(x)$ converges weakly to a measure $\nu$ on $[0,1]$. This is
+just compactness of distribution functions, obtained by diagonal selection at
+rational points and taking the right-continuous extension. The prelimit probability
+at $z$ is $|N(z)\cap S|/(ab)=(1-h_z)/a$. Write $t=\nu(\{0\})$ and $r=1-t$. Choose a
+cutoff tending to zero sufficiently slowly that
+\[
+ Y=\{z:h_z\text{ is below the cutoff}\},\qquad
+ \|Y\|\to t,\qquad \E_{x\in S}\|Y\setminus N(x)\|=o(1).
+\]
+Indeed, take continuity points decreasing to zero and use the formula for the
+prelimit weights. The average missing size in the last assertion is $a^{-1}\sum_{z\in
+Y}h_z$. Put $B_x=N(x)\setminus Y$ for $x\in S$. Then $\|B_x\|=r+o(1)$ in mean. If
+$r=0$, $S,Y$ already give the rectangle. If $t>0$, \eqref{eq:root} implies
+\begin{equation}\label{eq:minimize}
+             \lim_{j\to\infty}\limsup\E_{x\in S}m_j(x,y)=0 .
+\end{equation}
+Indeed for fixed $j$ typical $x$ have $T_j\ge t/2$ eventually. In all iterated limits
+below, first take the limit along the graph sequence for fixed $j$, then let $j$ tend
+to infinity.
+
+\subsection{Two ways to leave a slot unused}\label{sec:probes}
+
+Use counting measure divided by $b$ for each center variable and by $a$ for each leaf
+variable, including on sets outside $S$. A statement that a set of tuples has
+vanishing measure refers to the product of these measures. For $x,u\in S$,
+$v,w'\notin S$ put
+\[
+ e(x,v)=\|B_x\setminus N(v)\|,\qquad H(v,x)=N(v)\setminus N(x).
+\]
+In the following tests, $v$ sees almost all the leaves of $B_x$.
+A slot it uses away from $x$ can then be free at $x$ but forbidden
+to the unique primary $u$. In the second test an intermediate
+center $w'$ carries this prohibition to $u$.
+
+\begin{lemma}\label{lem:probes}
+Suppose $t,r>0$. For every fixed $0<\rho<1$, restrict to
+$\|N(v)\cap N(x)\|\ge r/2$ and $e(x,v)\le \rho^2/100$.
+The two conditions below each define a set of tuples of vanishing measure.
+\begin{equation}\label{eq:probes}
+\begin{aligned}
+ (x,u,v)&:\quad \|N(u)\cap H(v,x)\|\ge\rho,\\
+ (x,u,v,w')&:\quad \|H(v,x)\setminus N(w')\|\ge\rho,\quad
+             \|(N(u)\cap N(w'))\setminus N(v)\|\ge\rho .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the second line $v,w'$ are distinct. At each $x$ use a minimizing $y'$ in
+\eqref{eq:minimize}. The new set $S'=N(y')$ differs from $S$ by at most $2r_j$ in
+each direction. A tuple with $u=x$ can be omitted at cost $o(1)$. The choices for $v$
+have measure at most $2/r$ given $x$, and for $w'$ at most $1/\rho$ given $u$.
+Replacing the required memberships by those relative to $S'$ thus costs
+$O_{r,\rho}(r_j)$, by integration, including when a specified outsider is lost. We
+may restrict $u$ to those with $\|Y\setminus N(u)\|=o(1)$, at cost $o(1)$. All
+statements below use fixed $j$ first.
+
+In the conditional experiment of Section~\ref{sec:reserve} at $xy'$, force $v$ into
+times $[0,h_0]$ and, in the second line, $w'$ into $[h_0,2h_0]$. Here $h_0>0$ is a
+sufficiently small constant depending on $r,\rho$. For fixed $x,u$ we can require
+unique choices in these intervals among the respective candidate sets just bounded.
+The probability removed relative to a specified choice is at most $2h_0(2/r+1/\rho)$
+by a union bound. Consequently if the tuples have measure bounded below, the
+integrated probability for the specified choices is bounded below independently of
+large $j$. We may equivalently estimate success under each forced choice and subtract
+the probability of other candidates. This avoids conditioning any load estimate on
+uniqueness.
+
+With arbitrarily small fixed error in the fractions, $v$ takes its specified leaves
+except for the effects of other centers of time at most $2h_0$.
+Lemma~\ref{lem:retain} and the expected early-hit fraction $2h_0$ bound these effects
+by Markov's inequality. In particular we can lose less than $\rho^2/100$ in each
+required count with probability as close to one as desired by choosing $h_0$ small
+and then taking large graphs.
+
+Almost all marked leaves of $Y$ at $x$ are taken by $u$, up to expected normalized
+error $o(1)+2K_j r_j+O(\upsilon)$ times an absolute constant. In fact they see $u$
+with the stated exception, and the chance of another primary preceding it at such a
+leaf is at most $(K_j+\upsilon b/(b-1))(\sup_{z\in Y} h_z+2r_j)$ by a union bound
+outside $S'$, using the promotion probability bound. Forced $v,w'$ might precede $u$
+and see members of $Y$. Their total effect in the integrated estimate is $o(1)$,
+since
+\[
+                \int_{v\notin S}\|Y\cap N(v)\|\,dv
+                        =\int_{z\in Y} h_z\,dz=o(1)
+\]
+and the other variable ranges are bounded as above. This calculation also allows $Y$
+to have exceptional vertices. The estimate applies to marked counts by independence
+and the size bounds, including a possible forced mark at $y'$.
+
+For the first line, at least $\rho D/2$ slots of $v$ on $H(v,x)$ are seen by $u$
+before it acts. It must avoid them. Those slots are disjoint from $v$'s assignments
+on $B_x$. Only the small uncovered portion of $B_x$ and the exceptions in $Y$ can use
+them at $x$, even allowing every later assignment.
+
+For the second line, take the slots of $v$ on $H(v,x)\setminus N(w')$. At least $\rho
+D/2$ remain available to $w'$ since earlier assignments there other than those of $v$
+cost less than $\rho^2D/100$. It has at least $\rho D/2$ owned leaves at $u$ missed
+by $v$. Uniform injection gives at least $\rho^2D/4$ expected slots of the first set
+used on these leaves. Again $u$ must avoid them. The exceptions at $x$ cost less than
+$\rho^2D/10$ in expectation on the successful size tests for large $j$.
+
+The size tests here involve only marks, times and ownership, or the counts of earlier
+leaves, so the injection lower bound applies conditionally. These lower bounds on
+available fractions, after integrating over $x,u$ and the forced choices, contradict
+\eqref{eq:minimize} if either tuple measure stays positive. This proves
+\eqref{eq:probes}.
+\end{proof}
+
+\section{Recovering the extremal parts}\label{sec:recover}
+
+\begin{proposition}[Rigidity at a tight root]\label{prop:rigid}
+Under \eqref{eq:tight}, along a subsequence the graphs contain
+copies with errors tending to zero. Moreover, let $D_{\rm bad}$ be
+a set of vertices in each graph. If the root in Lemma~\ref{lem:root}
+has probability $o(1)$ of being in $D_{\rm bad}$ after each of
+$0,\ldots,12$ uniform neighbor steps, the copies may be chosen
+disjoint from $D_{\rm bad}$.
+\end{proposition}
+
+We prove the proposition in this section. We first recover the
+parts without the avoidance requirement. Use $S,Y,B_x,h_z,t,r$
+as in Section~\ref{sec:reserve}. If $r=0$, the rectangle on $S,Y$
+suffices. We use convergence in mean of normalized counts throughout. In particular a
+statement for almost all choices up to $o(1)$ follows from a vanishing integral of a
+nonnegative bounded error on a domain of bounded measure. On domains whose measures
+tend to a positive constant the same statement holds for uniform probability.
+
+Suppose $r>0$. Let $d$ be the lower endpoint of the support of the restriction of
+$\nu$ to $(0,1]$, allowing $d=0$. Write $D_z=N(z)\setminus S$. The first assertion of
+\eqref{eq:root} says that at a random $x$ of $S$, for two random leaves there, the
+product of the normalized sizes of the two one-sided differences of their $D$-sets
+tends to zero in mean.
+
+\subsection{The smallest outside neighborhoods}\label{sec:min}
+
+\begin{lemma}\label{lem:minimum}
+Let $d<1$. Along a subsequence we can select $z\notin Y$ with $0<h_z\to d$ such that, writing
+\[
+ X=N(z)\cap S,\qquad D_* = D_z,\qquad C_*=S\setminus X,
+\]
+we have
+\begin{equation}\label{eq:outside}
+                 \E_{x\in X,\ v\in D_*}e(x,v)=o(1).
+\end{equation}
+Here $e(x,v)=\|B_x\setminus N(v)\|$ also when $t=0$. If $t>0$, we can require in addition
+\begin{equation}\label{eq:core}
+ \E_{x\in X,\ v\in D_*,\ u\in S}
+                       \|H(v,x)\cap N(u)\|=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $d>0$, take $z$ at first in a fixed small continuity interval about $d$ of
+positive limiting mass, outside $Y$. Under the edge-rooted sampling in
+\eqref{eq:root}, conditional on $z$, $x$ is uniform on $X$. For $l\in B_x$, set
+$A_1=\|D_z\setminus D_l\|$, $A_2=\|D_l\setminus D_z\|$. Then
+\[
+          A_1\le\sqrt{A_1A_2}+(h_z-h_l)_+.
+\]
+The square-root term has vanishing integral by \eqref{eq:root}. For each fixed
+$\xi>0$ the mass on $B_x$ below $d-\xi$ tends to zero in the original sampling, since
+$Y$ accounts for the atom at zero. This remains true in the fixed interval
+conditioning. Shrink the interval and then $\xi$ to zero. Averaging $A_1/h_z$ over
+the leaves of $B_x$ with measure $1/a$ counts precisely the mean of $e(x,v)$ over
+$v\in D_*$. This proves \eqref{eq:outside}.
+
+For $d=0$, take fixed intervals bounded away from zero with positive mass and upper
+endpoints $\beta$ decreasing to zero. For $h_l>2\beta$ we have $A_1A_2\ge\beta A_1$.
+Divide by the fixed lower bound on $h_z$ before passing to the next interval. The
+exceptional $l$ with $h_l\le2\beta$ outside $Y$ cost at most their original mass
+divided by $1-\beta$ for each such $z$, since $x$ is now uniform on a set of size at
+least $1-\beta$. This tends to zero with $\beta$.
+
+In either construction choose intervals sufficiently slowly and a representative with
+the required small mean. For \eqref{eq:core}, use the first line of \eqref{eq:probes}
+for each fixed $\rho$ and then let $\rho$ decrease slowly. In the case $d=0$ make the
+vanishing tuple measures small even after division by the fixed interval's lower
+bound on $h_z$. The exceptional cases of \eqref{eq:outside} and of $\|B_x\|$ far from
+$r$ cost $o(1)$ by Markov's inequality. These are finite requirements at each step,
+so diagonal selection proves \eqref{eq:outside} and \eqref{eq:core} simultaneously.
+\end{proof}
+
+When $t=0$, \eqref{eq:core} also holds by \eqref{eq:outside}, since almost all of
+$N(x)$ is in $B_x$.
+
+For independent $x,u\in X$, now average over $v\in D_*$. The part of $B_u$ missed by
+$v$ costs $o(1)$ by \eqref{eq:outside}. The part seen by $v$ but missed by $x$ costs
+$o(1)$ by \eqref{eq:core}, since $X$ has limiting size $1-d>0$. Thus the $B_x$
+coincide up to $o(1)$ in mean symmetric difference with one fixed set $Z_*$, taken as
+a typical $B_x$. It has size $r+o(1)$, misses $Y$, and is almost complete to $X$ and
+$D_*$. Since $\|X\|+\|D_*\|=1$, its incidence elsewhere is $o(1)$.
+
+If $t=0$ we have a rectangle on $X\cup D_*,Z_*$. If $d=0$ we have one on $S,Y\cup
+Z_*$. Hence suppose $t,d>0$.
+
+\subsection{Finding the last center part}\label{sec:diffuse}
+
+For orientation, the parts already found in cyclic order are
+$X,Y,C_*$ and $D_*,Z_*$. We must find a center part outside
+$S\cup D_*$ and the two leaf parts on its sides. We first weight
+each candidate center by how often it can be reached from $C_*$.
+
+For $v\in D_*$ put $R_v=N(v)\setminus(Y\cup Z_*)$, and for $c\in C_*$ put
+$L_c=N(c)\setminus(Y\cup Z_*)$. Their sizes tend in mean to $t,r$, respectively, and
+\[
+          \E_{c,v}\|L_c\cap R_v\|=o(1).
+\]
+Indeed $Y$ is saturated by $S$ up to vanishing error and the last bound follows from
+\eqref{eq:core} and the approximation of $B_x$ by $Z_*$. Let $U$ consist of centers
+outside $S\cup D_*$. Define
+\[
+             p(w')=\E_{c\in C_*}\|L_c\cap N(w')\|,
+             \qquad w'\in U.
+\]
+
+\begin{lemma}\label{lem:diffuse}
+The function $p$ satisfies
+\begin{equation}\label{eq:two}
+ \int_U p(w')\,dw'\ge (1-d)r-o(1),\qquad
+ \int_U p(w')\,\E_{v\in D_*}\|R_v\setminus N(w')\|\,dw'=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first bound counts the neighbors of each leaf in $L_c$. At most $d+o(1)$ can be
+in $C_*$, and the incidences into $X,D_*$ are negligible on average by saturation of
+$X$ and the preceding intersection estimate.
+For the second bound we would like to use the second test in
+\eqref{eq:probes} with $u=c$. For each $c$ we have
+$\int_U\|L_c\cap N(w')\|\,dw'\le1$, but the measure of $U$ can
+be unbounded. Many small overlaps could account for the entire
+integral. To capture these we count individual leaves and keep only
+the first occurrence of each slot at $c$.
+
+For fixed $\rho>0$ put
+\[
+ I_\rho=\int_{X\times C_*\times D_*\times U}
+ \ind_{\{\|H(v,x)\setminus N(w')\|\ge\rho\}}\,
+ \|(L_c\setminus N(v))\cap N(w')\|\,dx\,dc\,dv\,dw'.
+\]
+We show that $I_\rho=o(1)$. In the experiment defining
+$m_j(x,y)$ choose the minimizing leaf $y'$ and the sole primary
+$c\in C_*$. As in Lemma~\ref{lem:probes}, changing $S$ to
+$S'=N(y')$ costs $O(r_j)$ in the integral. In the $w'$ variable
+the integrand is at most one, and its integral for fixed $x,c,v$
+is at most one.
+
+Take $0<h_1<h_0$ and force $v$ at time in $[0,h_1]$, with no other member of $D_*$
+there. The first interval will be shorter so that losses from assignments preceding
+$v$ are small compared with the gain from the second interval. Count individual
+leaves $l\in L_c\setminus N(v)$ and centers $w'\in U\cap N(l)$ with the required miss
+at $H(v,x)$. Force $w'$ in $[h_0,2h_0]$ and $l$ marked. The time and mark probability
+for this pair is $(h_0/b)(L/a)$. With probability $1-O(h_0/\rho)-o(1)$ it is retained
+and owned by $w'$, and at least $\rho D/2$ slots of $v$ on the missed set are free
+there. This uses the early counts of Lemma~\ref{lem:probes}, excluding $v$ from the
+earlier load at $w'$. Thus with conditional probability at least $\rho/2$ in the
+injection at $w'$, $l$ takes one of those slots.
+
+For this count we need distinct such slots. Before $w'$ acts, the number of leaves at
+$c$ taken by centers other than $v$ up to time $2h_0$ has expectation at most $2h_0
+L+O(1)$. We may require it to be at most $\rho D/8$ by a further $O(h_0/\rho)$ error
+and exclude their slots, reducing the last lower bound to $\rho/4$. Also exclude
+assignments at $c$ by $v$ itself, which use $o(D)$ slots on average here, since $c$
+sees negligible $Z_*$ and $R_v$, and $v$ sees negligible $Y$. Thus only first
+occurrences at $c$ are counted, with no multiplicity within an injection.
+
+Other assignments at $x$ can destroy at most the uncovered $B_x$ count and the
+exceptions in $Y$. The latter must be estimated in the experiment with only $v$
+forced, before summing over $l,w'$. The other outside centers are random, so the
+bound from Lemma~\ref{lem:probes} applies unchanged. Replacing $S$ by $S'$ costs
+$O(r_j)$ also in the weighted integral over $w'$, since the overlap is at most one.
+The following calculation compares the gain with earlier-hit losses.
+
+The measure in $x$ is its probability in $S$ and that in $c$ agrees, up to a factor
+$b/(b-1)$ and the stated exclusions, with the conditional choice of the sole primary.
+Each counted incidence contributes the forcing factor $(h_1h_0/b^2)(L/a)$, a success
+probability at least $\rho/4$ on the good tests, and $1/D$ of a vacancy. The two
+outside sums restore $b^2$, and the leaf sum restores $a$. The additional uniqueness
+and good-test errors can be bounded by a factor two for sufficiently small fixed
+$h_0$, apart from exceptional tuples of vanishing weighted mass. Here the total
+weight in $l,w'$ at fixed $x,c,v$ is at most one.
+
+Leaves of $B_x$ missed by $v$ cost $o(1)$ by \eqref{eq:outside}. A leaf seen by $v$
+but taken before $v$ might also cost a slot. In the experiment with just $v$ forced
+its earlier-hit probability is at most $h_1$, up to the factor from requiring
+uniqueness. The normalized cost, including the probability of forcing $v$, is
+$O(h_1^2)$. Thus
+\[
+ \E_{x\in S}m_j(x,y)
+ \ \ge\ (\rho/16)h_1 h_0 I_\rho
+     -O(h_1^2)-O_{h_0,h_1,\rho}(K_jr_j)-o(1).
+\]
+The constant in the first error can be taken absolute by the union bound at each
+leaf. If $I_\rho$ stays bounded below, first fix $h_0$, then take $h_1$ small in
+terms of that lower bound and $h_0,\rho$, and finally let $j$ grow after taking graph
+limits. This contradicts \eqref{eq:minimize} and proves $I_\rho=o(1)$.
+Finally $H(v,x)$ differs from $R_v$ by $o(1)$ in mean, since
+$N(x)$ is close to $Y\cup Z_*$ and $N(v)$ is close to $R_v\cup Z_*$.
+This substitution in the product of overlaps costs $o(1)$ by the
+bound on the integral over $w'$. Restoring the portion of $L_c$
+seen by $v$ costs at most $\|L_c\cap R_v\|$ after that integration.
+Splitting at the threshold $\rho$ bounds the second integral in
+\eqref{eq:two} by
+$\rho+I_\rho/(\|X\|\|C_*\|\|D_*\|)+o(1)$. Let $\rho$ decrease to zero.
+\end{proof}
+
+\subsection{Why the residual leaf sets agree}\label{sec:common}
+
+We next show that the sets $R_v$ coincide up to vanishing mean error. This requires
+care since \eqref{eq:two} by itself only says that centers reached through the $L_c$
+see most of each $R_v$. Select $W_0\subset U$ with
+\[
+ \int_{U\setminus W_0}p=o(1),\qquad
+ \sup_{w'\in W_0}\E_v\|R_v\setminus N(w')\|=o(1).
+\]
+Use a slowly decreasing cutoff in \eqref{eq:two}. The size of $W_0$ is bounded by
+$2/t$, by integrating the visible part of $R_v$ and the degree bound. Its size is
+bounded below by a positive constant by \eqref{eq:two}.
+
+\begin{lemma}\label{lem:common}
+We have $\E_{v,v'\in D_*}\|R_{v'}\setminus R_v\|=o(1)$.
+\end{lemma}
+\begin{proof}
+Suppose instead that $\E_{v,v'\in D_*}\|R_{v'}\setminus R_v\|$ stays positive. Fix a
+representative $v'$ on each graph with the difference still positive on average,
+$\E_c\|L_c\cap R_{v'}\|=o(1)$, and $\int_{W_0}\|R_{v'}\setminus N(w')\|\,dw'=o(1)$.
+This is possible by the uniform bound defining $W_0$ and averaging. There is a fixed
+$\rho>0$ and a positive measure of $v$ with
+\[
+                 H=R_{v'}\setminus R_v,\qquad \|H\|\ge\rho .
+\]
+Use the reserve experiment with the proposed center now $c\in C_*$ and sole primary
+$u\in X$ at the distinguished leaf, replacing that leaf at $c$ by a minimizer in
+\eqref{eq:minimize}. Force some $w_0\in W_0$ first in times $[0,h_0]$ and $v$ second
+in $[h_0,2h_0]$. Only these two centers are prescribed, with uniqueness within their
+bounded candidate sets in these intervals. As in the proof of Lemma~\ref{lem:probes},
+this has positive probability bounded away from zero for fixed small $h_0$. Almost
+all of $H$ is seen by $w_0$ on average and none is seen by $v$. The center $w_0$
+misses almost all of $Z_*$, since $Z_*$ is saturated. The center $v$ owns almost all
+of $Z_*$ up to the early-hit error, and $u$ sees almost all of $Z_*$. The injection
+estimate of Lemma~\ref{lem:probes} gives a positive expected fraction of slots of
+$w_0$ on $H$ assigned also by $v$ on $Z_*\cap N(u)$. They are forbidden to $u$.
+More explicitly, $w_0$ can be required to own at least $\rho D/2$
+leaves of $H$ and $v$ to own at least $rD/2$ leaves of $Z_*\cap N(u)$.
+The expected fraction taken by other early centers is at most
+$2h_0$ per neighborhood. For sufficiently small $h_0$ these
+requirements hold with probability at least $3/4$ and at least
+$\rho D/4$ of the indicated slots are available at $v$, apart
+from an additional failure probability at most $1/8$. The expected
+fraction used there on $Z_*\cap N(u)$ on these tests is at least
+$\rho r/8$ conditional on the available slots.
+
+Here is why those slots are also available at $c$ up to small error. The $Y$
+exceptions cost $o(1)+O(K_j r_j)$ as before. The exceptional incidences of $c$ into
+$Z_*$ are negligible. For $l\in L_c$, apart from an average $o(1)$ of the leaf mass,
+there is a positive fraction of outside neighbors in $W_0$, at least $(1-d)/2$. This
+follows from the first count in \eqref{eq:two} applied leafwise, using
+$\int_{U\setminus W_0}p=o(1)$ and Markov's inequality.
+
+An owner at $w_0$ uses distinct slots except if $l$ itself belongs to $H$, costing
+$o(1)$ on average by the choice of $v'$. An owner at a later $w'\in W_0$ avoids all
+slots in question except possibly those of leaves of $R_{v'}$ missed by $w'$. For
+clarity we bound losses only up to time $K_j$. The expected normalized sum of these
+missed counts over primary centers in $W_0$ up to that time, including promotions, is
+at most
+\[
+       (K_j+O(\upsilon))\int_{W_0}\|R_{v'}\setminus N(w')\|\,dw'+o(1)=o(1)
+\]
+for fixed $j$, also allowing the forced $w_0$ by averaging.
+
+Owners preceding $w_0$ cost $O(h_0)$ in expected normalized count. Owners outside
+$W_0$ up to that time, other than the forced centers and $u$, cost $o(1)+O(K_jr_j)$
+by the negligible incidences to $X,D_*,U\setminus W_0$ and the change of $S$. The
+forced $v$ sees negligible $L_c$ in mean. The center $u$ itself cannot use the slots
+at issue.
+
+Finally the expected fraction of $L_c$ not reached by time $K_j$ is at most
+$\exp(-(K_j-1)(1-d)/3)+o(1)$ for large $j$, by the outside-neighbor count and
+independent primary times. Indeed, a set of at least $(1-d)b/3$ eligible neighbors
+remains outside $S'$ after the specified choices. These last estimates may be made
+before imposing uniqueness of the forced choices, subtracting its failure probability
+as in \eqref{eq:probes}. After taking $h_0$ small and then $j$ large, a positive
+vacancy remains, contradicting \eqref{eq:minimize}.
+\end{proof}
+
+By Lemma~\ref{lem:common}, choose a common representative $R_*$ of size $t+o(1)$ with
+$\E_v\|R_v\mathbin{\triangle} R_*\|=o(1)$. Almost all of $R_*$ is complete to $D_*$
+in normalized edge count. The same is true for $W_0$ by its definition and bounded
+size. Therefore $\|W_0\|\le1-d+o(1)$. Each $L_c$ has almost all its incidences into
+$C_*\cup W_0$ in mean by \eqref{eq:two} and saturation at $X,D_*$. Since $\|L_c\|\to
+r>0$ in mean, the capacity of $C_*\cup W_0$ is at least $1-o(1)$ in normalized size.
+Equality in the limit implies near completeness to this set for a typical
+representative $L_*$. We can make $L_*$ disjoint from $R_*$ by deleting $o(1)$ leaf
+mass by the intersection estimate. The eight parts
+\[
+                   X,\ Y,\ C_*,\ L_*,\ W_0,\ R_*,\ D_*,\ Z_*
+\]
+now have the required limiting sizes and all links have vanishing missing mass.
+Their respective limiting sizes are $1-d,t,d,r,1-d,t,d,r$.
+
+\subsection{The endpoint of the range and avoidance}\label{sec:endpoint}
+
+The remaining case is $d=1$. Then $\nu$ is supported on $0,1$. In mean for $x\in S$,
+almost all $l\in B_x$ have $h_l=1-o(1)$. By \eqref{eq:root}, for two such leaves at
+$x$ the outside sets agree in mean symmetric difference, since both have size tending
+to one. Averaging the difference over a choice of one of the leaves gives a
+representative outside set. Thus for typical $x$ we can choose $D_x$ outside $S$ of
+size $1-o(1)$ with $B_x$ almost complete to $D_x$. This already gives a rectangle if
+$t=0$.
+
+If $t>0$, take $x,u$ independently uniform in $S$, $v$ uniform in $D_x$, $w'$ uniform
+in $D_u$, restricting to the typical sets just obtained. In mean $v$ sees almost all
+of $B_x$ and $w'$ sees almost all of $B_u$. Also $v$ sees negligible $B_u$, since
+\[
+    \int_{l\in N(v)\setminus Y} (1-h_l)\,dl
+       \le \xi+\int_{\{l\notin Y:\,1-h_l>\xi\}}(1-h_l)\,dl
+       =\xi+o(1)
+\]
+for every fixed $\xi>0$, uniformly in $v$. Also $v$ sees negligible $Y$ in mean, by
+saturation of $Y$ at $S$ and $\|D_x\|\to1$. For any sufficiently small fixed
+threshold the second overlap in the second line of \eqref{eq:probes} is at least
+$r/2$ with probability tending to one. The laws of $v,w'$ conditional on $x,u$ have
+bounded densities in normalized counting measure and the diagonal has vanishing
+measure. Hence \eqref{eq:probes} implies $w'$ sees almost all of $H(v,x)$, of size
+tending to $t$. For any fixed $x,v$ with this size, the set of possible $w'$ seeing
+at least $t/2$ of it has size at most $2/t$ by the degree bound. Yet each such $w'$
+sees negligible $B_u$ on average over $u$ by the same uniform estimate. Integrating
+over that bounded set contradicts the required mass of $(u,w')$. This exhausts the
+cases.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:rigid}]
+It remains to justify avoidance. In the case $r=0$ we used $S$.
+For $d<1$ the recovered copy contains $X\subseteq S$ of positive
+limiting size, also when the recovery ends in a rectangle.
+The uniform law on $X$ is bounded by a constant times the one-step
+law from the root. If a starting part is nearly complete to a part
+of positive limiting size, all but vanishing mass of that second
+part sees at least half the starting part. At every such vertex
+the probability of arriving from a uniform start is at least half
+the reciprocal of the destination shore unit. Thus, up to vanishing
+total mass, the uniform law on each successive part is bounded by
+a constant times the corresponding walk law. The errors stay
+vanishing through any fixed number of steps. At most eight links
+are needed. When $d=1,t=0$, choose the typical $x\in S$ also with
+probability $o(1)$ of hitting $D_{\rm bad}$ after one and two more
+steps, by averaging the root tests. Use $B_x$ of size $1-o(1)$
+and the near completeness to $D_x$. In every case deleting
+$D_{\rm bad}$ removes vanishing normalized size from the parts.
+\end{proof}
+
+\section{Local offers and the uniform gap}\label{sec:local}
+
+\subsection{Truncation and simultaneous marginals}\label{sec:truncate}
+
+For a fixed tolerance $\eps$, there is a fixed sufficiently large $C$ such that for
+all biregular graphs without either $\eps$-copy, with $\min(a,b)\ge e^{40C}$, and
+every weight vector,
+\begin{equation}\label{eq:weighted}
+                    P\sum_e w_e p_e(w)>1+e^{-2C}.
+\end{equation}
+Otherwise take counterexamples for arbitrarily large $C$ and apply
+Proposition~\ref{prop:rigid} to \eqref{eq:tight}. In recovering the copies one may
+round the cycle parameters to the degree lattices because both bounds tend to
+infinity.
+
+First truncate the sequential slot calculation. On the incidence graph of retained
+leaves and sampled centers, two primary centers sharing a retained leaf are neighbors
+in an auxiliary graph of degree at most $DJ$. For computing a primary injection we
+need earlier neighbors and recursively their earlier neighbors. For each output
+center also allow as starting points the primaries at any of its retained leaves, so
+that the tests for additions can be made. Suppress that output center if any required
+decreasing path has length at least $s$, checking only to depth $s$. Surviving
+choices are exactly the corresponding unrestricted choices with the same randomness,
+including all tests against the original slot. This only removes edges.
+
+Conditional on the samples, retained incidences, bits and phase labels, priorities
+within phases are independent. This conditioning includes $R$ but no within-phase
+priority. A particular simple path of $s$ edges has probability at most
+$3^{s+1}/(s+1)!$ of being decreasing, by the multinomial bound on the three phase
+lengths. The union bound for one output center is at most
+\[
+               (1+DJ)(DJ)^s\,3^{s+1}/(s+1)! .
+\]
+The event of selecting $xy$ requires both a sampled $x$ and a marked $y$, of joint
+probability at most $(C+1)L/P$. Choose $s=s(C)$ so the loss is below $e^{-2C}/(4P)$.
+This gives a bounded-radius calculation on the biregular graph using independent
+vertex seeds, with graph-dependent deterministic data.
+
+An injection can use an independent uniform permutation at its center and a fixed
+ordering of leaves. Its output probabilities $p^*_e(w)$ are continuous in $w$, since
+there are finitely many outcomes apart from ranks that only matter through their
+order and the promotion probabilities are continuous.
+
+\begin{lemma}[Balancing]\label{lem:balance}
+Let $F$ be nonempty. If $p^*$ is a continuous vector on the
+probability simplex of $F$ with $\langle w,p^*(w)\rangle\ge q$ for
+all $w$, then one deterministic $w$ satisfies $p^*_e(w)\ge q$
+for all $e\in F$.
+\end{lemma}
+\begin{proof}
+Otherwise the vector with entries $(q-p^*_e(w))_+$, normalized to
+sum one, defines a continuous self-map of the simplex. At a fixed
+point all positive weights are on entries strictly below $q$,
+a contradiction.
+
+The finite-dimensional Brouwer theorem used here
+follows by triangulating the simplex with mesh tending to zero.
+One may take successive barycentric subdivisions, since the
+barycenters of nested nonempty faces in dimension $d$ are at
+distance at most $d/(d+1)$ times the diameter. Unless a vertex
+$v$ is fixed by the map $f$, label it by an index with
+$v_i>f_i(v)$. The label belongs to its face. In dimension zero the
+unique simplex is fully labeled. In dimension $d$ count incidences
+of top simplices with facets labeled $0,\ldots,d-1$. Interior
+facets occur twice and the boundary count is odd by induction on
+the face opposite $d$. A top simplex contributes one if fully
+labeled and zero or two otherwise. Hence there is a fully labeled
+simplex at each mesh. Passing to a common limit of its vertices
+gives $v_i\ge f_i(v)$ for every $i$, so equality holds throughout.
+\end{proof}
+
+Apply Lemma~\ref{lem:balance} to the truncated probabilities with
+$q=(1+e^{-2C}/2)/P$, using \eqref{eq:weighted} and the loss estimate.
+The resulting deterministic vector avoids a global random choice
+that might otherwise couple the events used in list coloring.
+For empty support take the empty matching.
+
+\subsection{Smoothing at the centers}\label{sec:smooth}
+
+Sampling a single induced matching for each color gives only a
+bounded expected number of colors at an edge. We replace its
+indicator by a much smaller conditional probability that respects
+the capacity of the whole star.
+
+For a given sample let $I$ be the set of centers used by the truncated matching.
+Independently at each sampled center, set a bit to one with probability $1-\theta$ on
+$I$ and $\theta$ off $I$, with $0<\theta<1/2$ fixed. Unsampled centers have bit zero.
+Keep a selected $xy$ if $x$ has bit one and every other neighbor of $y$ has bit zero.
+Its new probability is at least $(1-\theta)^J$ times its original probability, since
+at most $J$ sampled bits are required at a retained leaf. Choose $\theta$ small
+enough to retain marginal at least $(1+\gamma_0)/P$ for a fixed $\gamma_0>0$.
+
+At $x$ condition just on the vector of bits at centers at distance at most two from
+$x$ (including $x$). For each $y\in N(x)$ let $z_{xy}$ be the conditional probability
+of the kept edge. Use zero at impossible conditioning vectors. The sum is at most one
+since the conditioning is common to the whole star. Positive offers at different
+centers are compatible because the bits on the whole neighborhood of each offered
+leaf are specified and consistent. The inputs used by these conditional probabilities
+are local and their expectations are unchanged.
+
+For the cap, fix all initial randomness except the mark of $y$ and the final
+independent bit trials. Toggling the mark can change membership in $I$ at no more
+than $B_0=B_0(C,s)$ centers. In detail, if $y$ has more than $J$ sampled neighbors
+its mark is ignored before any load tests. Otherwise at most $J$ load tests can
+change, and only at a change between $D$ and $D+1$. Thus at most $1+J(D+1)$ leaf
+retentions can change, each at a leaf with at most $J$ sampled neighbors. The union
+of the two retained incidence graphs has maximum degree at most $2(D+J)$. All
+affected outputs are within distance $2s+10$ there of a changed incidence, by the
+truncated calculation and the addition tests. The prefix, promotions, ranks, sampled
+centers and flags do not depend on this mark. The number of vertices in these balls
+depends only on $C,s$. This proves the bound also when a center is suppressed in just
+one of the calculations.
+
+For any prescribed local vector of bits the likelihood with the mark present is at
+most $((1-\theta)/\theta)^{B_0}$ times that with it absent. Unsampled positions are
+the same in both cases. Integrate over the fixed randomness, which is independent of
+the mark. By Bayes' rule, for $a\ge2L$,
+\[
+                 z_{xy}\le \Pr(y\text{ marked}\mid\text{bits})
+                 \le \frac{2L}{a}((1-\theta)/\theta)^{B_0}.
+\]
+This proves the small-offer assertion with a constant $M$. A matching law also
+follows from the offers by independent choices at centers, with any unused mass
+assigned to the empty choice.
+In particular a positive offer requires the center itself to be
+sampled. These necessary events at distinct centers are independent
+and have probability at most $(C+1)/b$. This additional observation
+will be used in Section~\ref{sec:spread}.
+
+\subsection{Local avoidance and rounding}\label{sec:round}
+
+We record the versions of two standard tools that will also be
+used for completion.
+
+\begin{lemma}[Conditional local lemma, cf.~\cite{el}]\label{lem:lll}
+Give a finite family of events a graph of maximum degree $D_0$.
+Suppose the probability of each event conditional on avoiding any
+subfamily of its nonneighbors is at most $p$ whenever defined.
+If $4p(D_0+1)\le1$, simultaneous avoidance has positive probability.
+\end{lemma}
+\begin{proof}
+Induct on the number of events avoided in the conditioning to bound
+each conditional probability by $1/(2(D_0+1))$. Condition first on
+the nonneighbors. If any neighbors remain, division by the probability
+of avoiding them costs a factor at most
+$(1-D_0/(2(D_0+1)))^{-1}$ by the union bound and the shorter
+conditionings. The induction also gives positive denominators by
+successively avoiding one event at a time.
+\end{proof}
+
+\begin{lemma}[Representatives, Hall~\cite{hall}]\label{lem:hall}
+A finite family of finite sets has distinct representatives if and
+only if the union of every subfamily has size at least the number
+of its members.
+\end{lemma}
+\begin{proof}
+Necessity follows by counting representatives. For sufficiency take
+a maximum partial assignment. From an unassigned set successively
+reach all its elements, the sets currently represented by those
+elements, and their elements. If a free element is reached, reverse
+a shortest alternating path to increase the assignment. Otherwise
+the reached sets outnumber the reached elements, a contradiction.
+\end{proof}
+
+Suppose $a\ge b$. Generate offers independently for each distinct
+color, and let $Y_e$ be the sum of its offers over the list at $e$.
+For summands in $[0,M/a]$ and $0<u<\E Y_e$, the lower tail proved
+in Lemma~\ref{lem:retain} gives
+\begin{equation}\label{eq:chernoff}
+ \Pr(Y_e<u)\le
+ \exp\left(-\frac{a(\E Y_e-u)^2}{2M\E Y_e}\right).
+\end{equation}
+With lists of length $\fl{(1-\gamma')P}$ and sufficiently small
+$\gamma'>0$, the means are at least $1+\gamma_0/2$ for large
+degrees. For $u=1$, or any fixed $u$ strictly between one and that
+lower bound, the failure probabilities are $e^{-\Omega(a)}$.
+For fixed radius $R_0$ an event meets the trials of at most
+$(a+1)^{2R_0+4}$ other events, even if all lists are identical.
+Lemma~\ref{lem:lll} gives simultaneous success. For a subset of
+edges at one center, summing their offers now gives at least its
+cardinality. Each color contributes at most one. Lemma~\ref{lem:hall}
+assigns distinct positive colors there, and compatibility combines
+these assignments across the centers.
+
+\subsection{Returning to the original bounds}\label{sec:projection}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+First let both bounds be large. Apply Lemma~\ref{lem:completion}
+with the whole vertex set as remainder. Choose the sampling constants
+and radius at the resulting tolerance $\eps_0$, then take the trees
+deeper than twice that radius plus ten. No ball needed for an original
+output reaches a shift edge. Group the seeds of each attached tree
+at its original vertex. The groups are independent, and restricting
+the construction to original edges preserves all offer and matching
+properties, including the necessary independent center trials in
+Section~\ref{sec:smooth}. The preceding rounding argument gives the
+list assertion after interchanging shores if needed.
+
+For the first two assertions at arbitrary bounds we may again label the larger bound
+$a$. Replace each vertex by $k$ independent twins
+and every edge by a complete link, using bounds $ka,kb$. We claim
+that some $\eps_1>0$ and $k_0$, depending only on $\eps$, ensure
+that all these substitutions with $k\ge k_0$ of graphs avoiding
+both $\eps$-copies avoid both $\eps_1$-copies. Otherwise let $k$
+tend to infinity along examples with copy errors tending to zero.
+Pass to subsequences on which each original bound is constant or
+tends to infinity. Reduce vanishing cycle parts to a rectangle
+and trim as in Lemma~\ref{lem:completion}.
+
+On a shore with bounded original bound, say $b$, each original class in $A$ has
+capacity $1/b$ in normalized units. All members of a twin class have the same
+neighborhood. If even one of its clones is retained in a part then this neighborhood
+meets the prescribed neighboring parts almost completely. All but a vanishing
+fraction of that class must occur in their prescribed adjacent center parts, by
+saturation of those leaf parts. In a nondegenerate cycle no class can meet two
+distinct center parts after trimming, because the union of their prescribed
+neighborhoods has size exceeding one by a fixed positive amount. For the rectangle
+there is just one part. More explicitly, even a single retained clone forces the full
+class except $o(1)$ mass into its part, by applying this saturation count on either
+of its positive neighboring parts and the distinct-neighborhood observation. Thus
+rounding the occupied classes on a bounded shore costs $o(1)$, and the limiting sizes
+are on the corresponding lattice.
+
+On a shore with bound tending to infinity, select one clone independently per
+original vertex and give the original its selected clone's part, or no part.
+Normalized part sizes have the required means and variance $O(1/b)$ or $O(1/a)$ by
+the capacity of one original vertex. Expected normalized missing counts are unchanged
+by independence on opposite shores, up to the vanishing bounded-shore rounding error.
+Pass to subsequences with each bound fixed or tending to infinity. Chebyshev's and
+Markov's inequalities give the projected copies, rounding parameters on the growing
+lattices.
+Hence the original graphs contain $\eps$-copies, proving the claim.
+
+Fix one such $k$ large enough to meet the large-degree threshold at $\eps_1$ even for
+original bounds one. Sum offers over the $k^2$ edges above each edge. Different
+center clones of one vertex cannot simultaneously have positive offers since they are
+twins, so the total at the original center is at most one. The projected offers are
+compatible. Their expected lower bound scales by $k^2$, and the cap is at most
+$kM/a$. Grouping the independent seeds of the clones at their base vertex preserves
+locality.
+Choose at most one offered edge at each center with its offered
+probability. The result is an induced matching with the desired
+marginals. More generally a law of minimum marginal $p>0$ gives
+a fractional cover of cost $1/p$ by dividing its probabilities by
+$p$, and normalizing a fractional cover gives the converse.
+Indeed the fractional index scales exactly by $k^2$ under this
+substitution. A matching projects to a matching using at most one
+edge per base link, and each base matching lifts by independent
+uniform choices on its links. This proves both inequalities and
+completes the proof.
+\end{proof}
+
+\section{Exterior support in the full host}\label{sec:reverse}
+
+Deleting the internal edges of a block can remove the only join
+between two crossings. Instead we run both experiments on the
+entire graph and give weight zero to the internal edges. The
+forward experiment detects structure near a root. We need the
+root and its nearby vertices to lie outside the blocks. A second
+order makes the two marginal weight distributions almost invariant
+under alternating neighbor steps.
+
+\subsection{An order on the other shore}\label{sec:reverseorder}
+
+Suppose first that $G$ is $(a,b)$-biregular, $a\ge b$. Give the edges of $F$ weights
+of sum one, extended by zero. Put $U_x=\sum_y w_{xy}$, $W_y=\sum_xw_{xy}$ for $x\in
+A,y\in B$. Empty support needs no argument.
+Use the forward experiment of Section~\ref{sec:forward}, with
+marginals $p$. Recall from Lemma~\ref{lem:promotion} that
+$P\langle w,p\rangle\ge1-O(e^{-C})$.
+
+For the second order interchange the shores. Define $V_y=\sum_{x\sim y}U_x/a$,
+$r_y=W_y-V_y$ and $f_y=r_y/(|r_y|+C^{-1}/|B|)$. Use independent exponential arrival
+times at $y$ with cutoff $8C$. Put $r=\sum_y|r_y|$, $\lambda=(r-C^{-1})_+/32$ and use
+rates $(1+\lambda f_y)/a$. With all times allowed, the first neighbor of $x$ has
+distribution proportional to $1+\lambda f_y$, by integrating its density times the
+survival probabilities of its competitors. Here $r\le2$ since both $W$ and $V$ have
+sum one. If $m_x=a^{-1}\sum_{y\sim x} f_y$, the expected owner weight summed over $x$
+and multiplied by $a$ is
+\begin{equation}\label{eq:reverse1}
+ 1+\lambda\sum_x
+ \frac{\sum_{y\sim x}f_y(w_{xy}-U_x/a)}{1+\lambda m_x}
+ \ \ge\ 1+\lambda(r-C^{-1})-4\lambda^2.
+\end{equation}
+Indeed the numerators have absolute sum at most two, the inverse denominators differ
+from one by at most $2\lambda$, and $\sum f_y r_y\ge r-C^{-1}$. The last inequality
+for $\sum f_y r_y$ follows by losing at most $C^{-1}/|B|$ on each term. The sum of
+rates at a neighborhood is at least $15/16$. The probability of missing an owner at
+the cutoff is at most $e^{-7C}$ and conditional on an arrival its identity is
+independent of the first time, by the same integral. Thus truncation costs at most
+$2e^{-7C}$.
+
+Mark $x$ independently with probability $L/b$, $L=\lceil e^{12C}\rceil$, and use
+$D=\lceil(1+e^{-2C})L\rceil$, $J=\lceil e^{4C}\rceil$. Ignore sampled $y$ seeing more
+than $2D$ raw marks, both as owners and as neighbors for the subsequent tests. Then
+discard marks with more than $J$ remaining sampled neighbors. At a nonignored sampled
+$y$ seeing more than $D$ surviving marks discard all its incident surviving marks,
+testing loads simultaneously. For each retained marked $x$ with a nonignored arrival
+use the earliest such arrival as owner. Process these owners $y$ in arrival order,
+injecting their owned vertices $x$ uniformly into the slots as in
+Section~\ref{sec:forward}. Keep slot~1 without additions. The forbidden slots at $y$
+plus its owned vertices number at most $D$. No earlier owner sees a later-owned
+vertex, and each later owner avoids the slots already visible to it, giving an
+induced matching in $G$.
+
+Uniform slot symmetry gives factor $L/D$ in the normalized expectation. Given one
+mark and one raw arrival by the cutoff at a specified neighbor, the other raw arrival
+count has mean at most $9C$. The tail above $J-1$ is at most $(9eC/(J-1))^{J-1}$ by
+the exponential moment estimate in Lemma~\ref{lem:retain}. For the load test first
+condition on the raw arrival indicators. On the event that there are at most $J$ such
+neighbors, at each of them the other marks have mean at most $L$ and the excess
+threshold is at least $e^{-2C}L/2$ for large $C$. The exponential moment bound in
+Lemma~\ref{lem:retain} gives total failure probability at most $J\exp(-e^{-4C}L/12)$.
+This raw-load test also ensures no arrival at the specified mark is ignored in the
+first filter. Both errors are $o(e^{-3C})$. Multiplying by the upper bound $9C$ for
+the scaled sampling probability still gives $o(e^{-2C})$. Writing $p'$ for the
+reverse marginals, \eqref{eq:reverse1} therefore gives
+\begin{equation}\label{eq:reverse2}
+ P\langle w,p'\rangle\ge 1+(r-C^{-1})_+^2/40-O(e^{-2C}).
+\end{equation}
+Here $1/32-4/32^2>1/40$. These choices are continuous in the weights.
+
+\subsection{Stationarity and the support of the weights}\label{sec:station}
+
+\begin{lemma}\label{lem:hostgain}
+For fixed $\eps,\sigma$ some sufficiently large $C$ gives
+$P\langle w,(p+p')/2\rangle>1+e^{-2C}$ for all biregular instances
+of Theorem~\ref{thm:host} with $\min(a,b)\ge e^{40C}$ and all
+probability vectors supported on $F$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise and take a sequence along which the average is
+at most $1+o(e^{-C})$ after multiplication by $P$. By \eqref{eq:reverse2} the
+forward expectation satisfies \eqref{eq:tight}. The forward lower
+bound in turn gives $P\langle w,p'\rangle\le1+O(e^{-C})$, whence
+$r=o(1)$ by \eqref{eq:reverse2}. Taking expectations inside the absolute values
+in \eqref{eq:gain} and using
+$\Pr(I_y=1)=(1-1/b)^b$ bounded away from zero yields
+\begin{equation}\label{eq:station}
+ \sum_x\left|U_x-\sum_{y\sim x} W_y/b\right|=o(1),\qquad
+ \sum_y\left|W_y-\sum_{x\sim y} U_x/a\right|=o(1).
+\end{equation}
+Thus moving the root a fixed number of uniform neighbor steps carries the marginal
+weights to within $o(1)$ in absolute sum of the corresponding weights on the
+destination shore. For a stochastic matrix $Q$, $\sum_j|\sum_i d_i
+Q_{ij}|\le\sum_i|d_i|\sum_j Q_{ij}=\sum_i|d_i|$. This proves the assertion by
+iteration.
+
+At each original block center $x$ let $T$ range over the at most
+two sets $T_y$ of adjacent original leaf parts. Test with the
+piecewise linear function of $\|N(y)\cap T\|$ equal to zero
+through $1-\sigma$ and one from $1-\sigma/2$ onwards. Sum the
+tests at each $x$ and take zero on other centers. Each $T$ has
+normalized size at most two. By Lemma~\ref{lem:transfer} the test
+sum changes by $o(1)$ when $w_{xy}$ is replaced by $W_y/b$.
+For $w$ the tested sum is zero by \eqref{eq:separate} and exclusion of the internal
+edges. For each original leaf $y$, at least $(1-3\sigma/100)b$ of its neighbors are
+original intended centers and $\|N(y)\cap T_y\|\ge1-3\sigma/100$. Its contribution
+after replacement is at least $(1-3\sigma/100)W_y$. Thus original leaves have
+vanishing weight. Original centers then have vanishing weight since they step with
+probability at least $1-3\sigma/100$ into original leaves and \eqref{eq:station}.
+Each added vertex transitions to original vertices with probability at least $1/2$,
+so both enlarged shores have vanishing weight.
+
+For $0\le i\le12$ let $f_i(y)$ be the probability of being in
+the union of enlarged blocks after $i$ uniform neighbor steps from
+$y$. By \eqref{eq:station}, $\sum_y W_y f_i(y)=o(1)$. Apply Lemma~\ref{lem:root}
+with all thirteen tests and Proposition~\ref{prop:rigid} with this
+union as $D_{\rm bad}$. The recovered copies lie in $G[Z]$,
+contradicting the exclusion of both $\eps$-copies.
+\end{proof}
+
+\subsection{Reverse offers and a common palette}\label{sec:reverseoffers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:host}]
+Truncate the first order as in Section~\ref{sec:truncate}, losing at most
+$e^{-2C}/(4P)$ per edge. In the second order condition on sampling states and marks.
+Conditional arrival densities on $[0,8C]$ are at most $2/(8C)$ for large $a$ (the
+ratio of largest to smallest density is at most $e^{9C/a}$). Thus any specified path
+of $s$ steps through sampled vertices of $B$ sharing retained marked vertices of $A$
+has probability at most $2^{s+1}/(s+1)!$ of being decreasing, by comparison with
+independent uniforms. At most $(DJ)^s$ paths start at a reverse owner. Suppress its
+output if such a path exists. Otherwise recursive computation of all earlier needed
+injections agrees with the unrestricted process. The joint probability of the two
+endpoint sampling tests is at most $9CL/P$. Hence a length $s=s(C)$ gives the same
+loss bound for this order. All probabilities are continuous by finite summation and
+integration of bounded densities with continuous parameters.
+
+By Lemmas~\ref{lem:balance} and~\ref{lem:hostgain} the average
+of the two truncated laws has a single deterministic choice of $w$
+with every supported marginal at least $(1+e^{-2C}/2)/P$.
+Discard unsupported outputs. We will realize this average by two
+disjoint sets of colors.
+
+In both orders we need offers at the \emph{original} centers $A$, each bounded by
+$M/a$. For the forward order use the smoothing in Section~\ref{sec:smooth}. For the
+reverse order the following modifications matter. Use every raw marked original
+center as an eligible position for a bit. At any selected original leaf $y$ there are
+at most $2D$ such neighbors by the first filter. Independently at eligible centers
+put a one with probability $1-\theta$ at a used center and $\theta$ at an unused
+center, putting zero elsewhere. If an original center is used, its edge survives when
+its bit is one and all other bits at its leaf are zero. Since the other neighbors of
+the selected leaf are unused, the matching property gives survival probability at
+least $(1-\theta)^{2D}$. Take $\theta\in(0,1/2)$ sufficiently small for both orders
+to retain average marginal $(1+\xi)/P$ or larger for fixed $\xi>0$. Condition at each
+original center on the same vector for all its incident edges, namely the bits of all
+original centers at distance at most two. The conditional survival probabilities sum
+to at most one at a center. Positive probabilities at different centers imply
+compatible edges since the bits at all neighbors of the proposed leaves are
+specified.
+
+Using raw marks is essential here. Retention of a mark can change with the sampling
+of $y$. A bit deterministically zero on a discarded mark would lack a uniform
+likelihood ratio.
+
+To verify the cap, fix all randomness except the sampling of $y$ and the smoothing
+coins, generating in advance its conditional arrival time. If its raw mark count
+exceeds $2D$, nothing changes. Otherwise at most $2D$ marks have different sampled
+neighborhoods. Marks crossing the $J$ threshold involve at most $J+1$ neighbors each.
+Changed loads can therefore affect retention only through these neighbors and $y$,
+each seeing at most $2D$ marks. The union of the two retained incidence graphs has
+degree at most $2(D+J)$, and all other changes to truncated outputs lie within
+$2s+10$ steps of a changed incidence or $y$. This follows by tracing earlier
+injections along shared marks and the depth test, then taking the endpoints of
+changed edges. Hence the used set changes at a bounded number $B_0(C)$ of original
+centers.
+
+For any prescribed local bit vector the conditional likelihood with $y$ sampled is at
+most $((1-\theta)/\theta)^{B_0}$ times that without it. Integrating and applying
+Bayes' rule bounds the posterior sampling probability by
+\[
+           (18C/a)((1-\theta)/\theta)^{B_0}
+\]
+for $a\ge18C$. A surviving edge requires that sample. This proves the desired cap.
+Smoothing and all tests use a fixed radius in the host and independent vertex seeds,
+with deterministic data fixed first.
+
+For nonregular hosts apply Lemma~\ref{lem:completion} to the
+remainder, copying the enlarged blocks unchanged. At depth at
+least two a new vertex has at most one neighbor in the original
+part of any block. Thus \eqref{eq:separate} persists for large
+bounds and the enlargement condition is unchanged. Fix the smaller
+exclusion tolerance first, then the sampling parameter, truncation
+radius and noise. As in Section~\ref{sec:projection}, use trees
+longer than twice the required radius plus ten and group the
+required seeds at their roots.
+
+Apply the first law to half the colors, rounded down, and the second to the others,
+using independent trials for distinct colors. With $\lfloor(1-\gamma)P\rfloor$ names
+the total expected offer on a supported edge is at least $(1-\gamma)(1+\xi)-3M/a$, by
+discarding at most three contributions in rounding. Fix $\gamma$ sufficiently small
+to keep this above $1+\xi/2$ for large degrees. The exponential moment bound in
+\eqref{eq:chernoff} makes the chance of total below one at most $e^{-c a}$ for some
+fixed $c>0$. The dependency degree is polynomial in $a$ by locality. Thus all totals
+can be made at least one simultaneously. Summing the offers on any star subset bounds
+the number of available names below by the size of the subset since each name
+contributes at most one. Apply Lemmas~\ref{lem:lll} and~\ref{lem:hall} as in
+Section~\ref{sec:round}. In particular the proof has imposed every crossing conflict,
+including those witnessed by an edge outside $F$.
+\end{proof}
+
+The use of a common palette matters. A family of all $k$-subsets
+of a $(2k-1)$-set admits no partition of the colors into two classes
+both meeting every list. Section~\ref{sec:boundary} uses a single
+law on the induced remainder for the arbitrary-list result.
+
+\subsection{Extraction and small cycle parts}\label{sec:extract}
+
+\begin{corollary}[Greedy extraction]\label{cor:extract}
+There are absolute positive constants $\sigma,\eps,\gamma$ such
+that every host with sufficiently large $\min(a,b)$, labeled with
+$a\ge b$, admits the decomposition and exterior coloring of
+Theorem~\ref{thm:host}.
+\end{corollary}
+\begin{proof}
+Fix $\sigma=1/100$, choose $0<e<(\sigma/1000)^2$, let $\rho=e/4$, then choose
+$0<f<\min(e/10,(\rho/100)^4)$. Repeatedly take an $e$-rectangle if available, or an
+$f$-cycle otherwise, in the unused induced graph. In the latter case the ideal
+minimum is at least $\rho$. A smaller part would give a complementary part of size at
+least $1-\rho-f$, with its two neighbors of total size within $2f$ of one and at most
+$fP$ missing pairs. This is an $e$-rectangle. For a copy of tolerance $u$ delete
+vertices missing more than $\sqrt u$ of intended neighbors. The sum of deleted shore
+sizes is at most $2\sqrt u$ by counting missing pairs twice. The resulting error is
+at most $3\sqrt u$ and each part is nonempty for large bounds. Remove just the
+trimmed block. The process terminates and the unused set has neither kind of
+$f$-copy.
+
+Finally add every outside leaf violating \eqref{eq:separate} to the indicated block.
+It sees more than half its bound there, so the block is unique. Vertices of other
+original blocks already have more than half their bound in their own block. Further
+deletions cannot create copies in the remainder. Theorem~\ref{thm:host} applies with
+$\eps=f$.
+\end{proof}
+
+\begin{proposition}[A cutoff that fails]\label{prop:cutoff}
+For $\rho_0=1/10$ an exact cycle with minimum part smaller than
+$\rho_0$ need not contain a $(\rho_0/4)$-copy of the rectangle.
+\end{proposition}
+\begin{proof}
+Take $\rho_0=1/10,d=9/100,t=1/2$ and degree bounds multiples of $200$. Any candidate
+rectangle in the exact cycle has at least $0.975$ in each shore. Trim its centers to
+this lower size, which cannot increase missing mass. In a leaf set of size
+$s\ge0.975$, the two best visible sizes $u\ge v$ of distinct center parts satisfy
+$u+v\le s+0.5$ because opposite parts have disjoint neighborhoods and consecutive
+center parts share only one leaf part. At most $0.91$ center mass can use the best
+part. Hence visible edge mass is at most
+\[
+ 0.91u+0.065v\le0.845s+0.065(s+0.5)=0.91s+0.0325 .
+\]
+Missing mass is at least $0.065(s-0.5)\ge0.030875>0.025$. The obstruction works for
+arbitrarily small cycle tolerance.
+For $a=b=200$ the lower bound is $1235$ missing pairs against an
+allowance of $1000$. It is attained by taking a leaf part of size
+$100$, another adjacent to the same large center part of size $95$
+after trimming, all $182$ centers of that large part, and $13$
+centers of the small part seeing the first $100$ leaves.
+\end{proof}
+
+\section{Prescribing exterior colors}\label{sec:spread}
+
+We turn to Theorem~\ref{thm:ordinary}. We shall choose the colors
+on $G[Z]$ and on the crossings so that no internal color is lost
+too often. One exterior edge of a particular color may have a
+large effect inside a block. We keep track of that edge separately
+and bound the combined effect of the others. This requires estimates
+for simultaneous prescriptions of colors, even on a single star.
+
+\subsection{Weighted injections}\label{sec:inject}
+
+\begin{lemma}\label{lem:injection}
+Let at most $a$ objects have probability vectors $q_{ic}$ on names, with $q_{ic}\le
+M/a$ and each column sum at most $1-\beta$, where $\beta>0$. On injections of these
+objects into the set of colors give each injection probability proportional to the
+product of its entries. For fixed $M,\beta$ and large $a$, the probability of any
+prescriptions on $j$ distinct objects is at most $(K/a)^j$ for a constant
+$K=K(M,\beta)$.
+Moreover the probability of avoiding any one specified color is
+at least $\kappa=\kappa(M,\beta)>0$.
+\end{lemma}
+\begin{proof}
+Index the probability matrix by objects (rows) and colors (columns). Write $Z(S)$ for
+the sum of products on injections of a subset $S$. Fix an injection of $S$ and add
+$i\notin S$. From $i$ propose a name by its probability vector. At an occupied name
+continue from the old occupant, using fresh independent proposals, stopping at a free
+name. For probability estimates keep the old injection fixed and permit repetitions.
+The first-step mass arriving at any occupied row is at most $M/a$. At each step this
+maximum is multiplied by at most $1-\beta$ by the column bound. Since there are at
+most $a$ occupied rows, the probability of still being at an occupied row after $l$
+steps is at most $M(1-\beta)^{l-1}$. Choose a fixed $l$ making this at most $1/4$.
+The probability of revisiting a row before then is at most $l^2 M/a$, by summing over
+names of previously visited occupants. For large $a$ at least half the probability
+gives a simple terminating path of at most $l$ proposals.
+
+Shift along the path to obtain an injection of $S\cup\{i\}$. The old product times
+the proposal probabilities equals the new product times the product of the old
+entries at displaced rows. For a fixed resulting injection and length, start at $i$.
+Each next displaced row had the name now at its predecessor. Summing its old entry
+over possible rows costs at most one by the column bound. Iteration bounds the total
+reverse product by one, since the row path and new injection determine the old
+injection.
+
+Summing over the at most $l$ lengths and using the probability $1/2$ gives
+$Z(S\cup\{i\})\ge Z(S)/(2l)$. Starting at the empty set proves positivity. For
+prescriptions on $j$ rows, the numerator is at most $(M/a)^j$ times the unrestricted
+partition sum for the other rows. Insert the prescribed rows successively in the
+denominator to obtain the assertion with $K=2lM$.
+
+To prove avoidance, remove that column and renormalize each row. For large $a$ the
+new cap is $2M/a$ and the column margin is at least $\beta/2$, since the normalizing
+factors are at most $1/(1-M/a)$. In the original weights with that column forbidden,
+adding one row multiplies the injection partition sum by at least $1/(4l')$, with
+$l'$ the insertion length above for $2M,\beta/2$. The extra factor two is for the
+removed row mass. In counting injections using the name at row $i$ the other rows
+avoid it, so their restricted partition sum is at most $4l'$ times that of all rows
+avoiding it. Sum with coefficients $q_{ic}$, whose column sum is at most one. This
+proves the bound with $\kappa=1/(1+4l')$.
+\end{proof}
+
+\subsection{The initial coloring on the remainder}\label{sec:first}
+
+Assume $a\ge b$ after relabeling. By Theorem~\ref{thm:gap} there
+exist $0<g<1/10$ and $\beta>0$, depending only on $\eps$, such
+that with $\fl{(1-g)P}$ independent colors on $G[Z]$ every edge
+has expected offer sum at least $1+3\beta$ for large bounds.
+The same holds with a different list of that length at each edge,
+using one sample per distinct color. Offers are at most $M/a$.
+By Sections~\ref{sec:smooth} and~\ref{sec:projection} positivity
+requires a trial of probability at most $K_0/b$, independent for
+distinct center-color pairs. We use the large-degree construction
+directly.
+
+\begin{lemma}\label{lem:first}
+There is a bounded-radius random partial strong coloring of $G[Z]$
+with the given colors. Each star at a center is either colored or
+left blank, with probability of being blank at most $ae^{-c a}$
+for a constant $c>0$. The probability of prescribed colors on any
+$j$ distinct edges is at most
+\begin{equation}\label{eq:spread}
+                         (K K_0/P)^j.
+\end{equation}
+Here $K$ depends only on $M,\beta$.
+\end{lemma}
+\begin{proof}
+If a star has every total at least $1+2\beta$, divide each edge's offers by its total
+and draw the weighted injection of Lemma~\ref{lem:injection}, independently between
+stars given the offers. The column sums are at most $1/(1+2\beta)$, so
+Lemma~\ref{lem:injection} applies with column margin $2\beta/(1+2\beta)$. Leave a
+failing star blank. A prescription using the same name twice at a star has
+probability zero. Otherwise its center-name pairs are distinct. Conditional on the
+offers its probability is at most $(K/a)^j$, and it is zero if any necessary trial
+fails. Multiplying by the upper bound $(K_0/b)^j$
+for the simultaneous trials proves \eqref{eq:spread}.
+The extra samples for injections are independent star seeds. The procedure has
+bounded radius. The chance of failure at a star is at most $a e^{-c a}$ for fixed
+$c>0$ by \eqref{eq:chernoff}. We will avoid these events together with the tests
+below. No conditioning on simultaneous star success is used to deduce
+\eqref{eq:spread}.
+\end{proof}
+
+\subsection{Controlling the loss at one color}\label{sec:load}
+
+The four stages will color the edges of $G[Z]$ and then three
+classes of groups meeting the blocks. Within a stage an object is
+a single exterior edge or a group receiving one color. We shall
+apply the following estimate separately at each block.
+
+\begin{lemma}\label{lem:load}
+Fix $0<\lambda,r_0<1$. For a block with parameter $W\ge0$, suppose
+the objects of each stage have nonnegative weights $v_i$ of sum
+at most $3W$ in that stage. Suppose, with previous stages fixed,
+that any prescription of colors on $j$ distinct current objects
+has probability at most $(K_1/P)^j$. Let
+\[
+ h=\fl{\lambda W/16}+1,\qquad
+ K_2=\frac{2000(1+K_1)^2}{\lambda r_0^2}.
+\]
+Each of the following two requirements fails with probability at
+most $(K_2W/P)^h$.
+\begin{enumerate}
+\item Fewer than $h$ names have weight greater than $r_0$ after deleting their
+largest object in the current stage.
+\item Fewer than $h$ names have current weight greater than $r_0$ and previous
+combined weight greater than $r_0$.
+\end{enumerate}
+If both requirements hold at all four stages, after discarding at
+most $\lambda W/2$ colors each remaining color has total weight
+at most $4r_0$ outside a single object of that color, over all four
+stages together.
+\end{lemma}
+\begin{proof}
+For the first test, if a color has total $s$ and maximum $m$, the sum of $v_i v_j$
+over ordered distinct objects of this color is at least $s(s-m)$, since $\sum
+v_i^2\le ms$. Thus failure for $h$ specified names forces the product of these sums
+above $r_0^{2h}$. Terms using an object with different names vanish. By the
+prescription estimate, the expectation of this product is at most $(3K_1 W/P)^{2h}$.
+
+For the second test there are at most $9W/r_0$ candidate names by previous total
+weight. The analogous product of single sums has expectation at most $(3K_1W/P)^h$.
+Using $\binom{n}{h}\le(3n/h)^h$ (integrate $\log x$ up to $h$ to bound $h!$), the
+failure probabilities for $W>0$ are bounded respectively by
+\begin{equation}\label{eq:load}
+ \left[\frac{3P}{h}\left(\frac{3K_1W}{r_0P}\right)^2\right]^h,
+ \qquad
+ \left[\frac{27W}{h r_0}\frac{3K_1W}{r_0P}\right]^h .
+\end{equation}
+Each is at most $(K_2W/P)^h$ since $h>\lambda W/16$.
+For $W=0$ both tests hold. Across all stages discard the exceptional names of the
+tests, at most $8(h-1)\le\lambda W/2$. On every remaining name at most one stage has
+weight above $r_0$. Its excess over its largest object is at most $r_0$, giving total
+outside one object at most $4r_0$.
+\end{proof}
+
+We will have $W\le 2\alpha^2P$, $2K_2\alpha^2<1/4$. A tested block will either have
+$W=0$ or $W\ge c_0 b$, for fixed $c_0>0$, or each single color will automatically
+have total at most $r_0$ over all stages. In fact the last alternative follows if
+$3W/b\le r_0$ when the weights are generated by incidences as below and assignments
+are proper. For the first stage the same estimate holds on a partial coloring. In all
+nontrivial tests the bound $(K_2W/P)^h$ is smaller than any fixed inverse power of
+$a$, uniformly as $b\to\infty$. For $W\le\sqrt P$ use $(K_2/\sqrt P)^{\lambda c_0
+b/16}$. For $W>\sqrt P$ use $(1/4)^{\lambda\sqrt P/16}$. The factor $W/P$ in the
+first range is essential when the ratio $a/b$ grows.
+
+In stage one join tests sharing trials, including star failures. In later stages join
+tests sharing tested objects, when one can average the bound conditional on
+assignments outside the tested set. All degrees here are polynomial in $a$. More
+explicitly a block has at most $5a$ vertices, its incident exterior vertices at most
+$5a^2$, their incident objects at most $5a^3$. Each object has boundedly many
+endpoints and belongs to at most a constant times $a$ tests. In stage one each tested
+star uses seeds in a ball of fixed radius $R$ and size at most $(a+1)^{R+1}$, and a
+seed may be used only by stars within this radius. The tests combine the two failures
+at a block by a union bound. Thus Lemma~\ref{lem:lll} applies at each stage, using
+\eqref{eq:load} and the star failure bounds. We shall verify the conditional
+prescription estimate for the later stages in Section~\ref{sec:stages}.
+
+\section{Groups of compatible edges at the blocks}\label{sec:groups}
+
+We now construct the objects whose colors will be prescribed.
+A crossing can consume a color throughout an entire rectangle.
+Pairing it with a compatible internal edge saves one internal
+position. If there is no hole to supply such a partner, we show
+that either sufficiently many possible crossings are absent or a
+positive fraction of the actual crossings can be paired with one
+another. At a cycle there is a different source of savings. A
+single hole can support many disjoint triples of edges.
+
+\subsection{Parameters and degree counts}\label{sec:accounts}
+
+Use the parameters $g,\beta,K,K_0$ from Section~\ref{sec:first}
+for the fixed $\eps$ of Theorem~\ref{thm:ordinary}. Given $\rho,\tau$,
+put
+\[
+ s=g/10^5,\quad \lambda=s\tau^2/10^6,\quad r_0=\tau^6/10^6,\quad
+ K_1=\max(KK_0,100/g).
+\]
+Use $K_2$ from Lemma~\ref{lem:load}.
+Choose $\alpha>0$ so that
+\[
+ \alpha<\min(10^{-8}\lambda^2 r_0^2,\rho^4/10^{12}),\qquad
+ 2K_2\alpha^2<1/4,
+ \qquad 0<\eta\le\alpha^{10}.
+\]
+Relabel so that $a\ge b$ and require $b\ge\eta^{-3}$, increasing the threshold for
+the estimates of Section~\ref{sec:spread} and the later applications of
+Lemma~\ref{lem:lll}.
+
+Write $p_i,p_i^0$ for a part's actual and ideal normalized sizes, $s_i=1-\sum_{j\sim
+i}p_j$, and put
+\[
+ B_+=P\sum_i p_i(s_i)_+,\quad D_-=P\sum_i p_i(-s_i)_+ .
+\]
+In one block let $m,M,J,t$ count ordinary edges, holes, chords and crossings,
+$T=m+M$. A vertex $v$ in part $i$ with $m_v$ holes has at most $k_v s_i+m_v\le3\eta
+k_v$ nonordinary incidences. Summing gives
+\begin{equation}\label{eq:budget}
+ t+2J\le B_+-D_-+2M,\quad D_-\le2M,\quad
+ B_++M+J+t\le100\eta P.
+\end{equation}
+For the last bound $\sum p_i\le5$, $|s_i|\le2\eta$, $2M\le5\eta P$. In particular a
+vertex in another block sees normalized size at most $3\eta$ of this block.
+
+\begin{proposition}[Block decomposition]\label{prop:groups}
+Under the hypotheses and parameter choices above, the edges meeting
+blocks can be partitioned as follows. The \emph{preliminary groups}
+are induced matchings of at most six edges each, touching at most
+four blocks. They contain all crossings and chords and some ordinary
+edges. Each remaining \emph{unit} consists of one internal edge of
+a rectangle, or a compatible pair of ordinary edges of a cycle, with
+at most one singleton per cycle. In each block a nonnegative
+parameter $W$, the number $q$ of groups touching the block and the
+number $n$ of its units satisfy
+\begin{equation}\label{eq:account}
+\begin{gathered}
+ n+q\le P-\lambda W,\qquad n\ge(1-10\alpha^2)P,\\
+ q\le 3\alpha^2P,\qquad 0\le W\le2\alpha^2P .
+\end{gathered}
+\end{equation}
+At each block vertex at most $10\alpha k_v$ incidences are in
+preliminary groups. In a block one can omit at most $10\alpha P$
+units so that the set of endpoints of the remaining units has at
+most $3W$ crossings. Each group has at most two endpoints in $Z$.
+A group with two consists of two crossings from one rectangle to
+distinct same-shore vertices of $Z$, and each $z\in Z$ is incident
+with at most $2s k_z$ crossings in such groups.
+\end{proposition}
+
+We prove the proposition through the next several subsections.
+All counts of groups and incidences are integers. Terminating
+decimals in the estimates are exact.
+
+\subsection{Rectangles and the support of the holes}\label{sec:rectangles}
+
+In each rectangle select edge-disjoint pairs of compatible ordinary edges greedily,
+with vertex load at most $\lfloor\alpha k_v\rfloor$, stopping at
+$\lfloor\alpha^2P\rfloor$ pairs or at maximality. Let $p$ be the number of chosen
+pairs. These are preliminary groups.
+
+At the cap put $W=p$, request no other ordinary mates, and omit no units. Then
+$n=m-2p\ge (1-\eta)^2P-M-2\alpha^2P\ge(1-10\alpha^2)P$, $q\le p+t\le 3\alpha^2P$, and
+$m\le(1+\eta)^2P$, so $P-n-q\ge p-103\eta P\ge\lambda p$. All crossings together
+number at most $100\eta P\le3p$, using $p\ge\alpha^2P/2$.
+
+Below the cap put $W=B_++p$. Vertices at the load bound are saturated. The normalized
+sum of their sizes is at most $8p/(\alpha P)$ by the $4p$ used incidences and
+$\lfloor\alpha k_v\rfloor\ge\alpha k_v/2$. Write $M_1$ for the number of holes
+meeting saturated vertices. Their missing degree bounds give $M_1\le8\eta p/\alpha$.
+The other $M_0=M-M_1$ are called clean.
+
+Their support on each shore has normalized size at most $3\alpha$. Indeed choose one
+such hole $x_i y_i$ for each distinct leaf $y_i$. For every pair of indices one of
+$x_i y_j,x_j y_i$ is missing or used by maximality, including when $x_i=x_j$. With
+$l$ indices this gives $\binom l2\le l(\eta+\alpha)a$, whence $l\le 3\alpha a$.
+Choosing one hole for each distinct center instead gives $\binom l2\le
+l(\eta+\alpha)b$.
+
+Omit units at clean-hole endpoints from column counts, at most $6\alpha P$ units. The
+crossings at all remaining endpoints number at most $B_++2M_1\le3W$.
+
+At a negative $s_i$ at least half of part $i$ avoids clean holes and needs at least
+$-s_i k_v$ holes per vertex. Summing gives $D_-\le4M_1$. Write $p_1=1-u,p_2=1-v$.
+Expanding,
+\[
+ B_+-D_-=(u+v-2uv)P,\qquad P-T=(u+v-uv)P .
+\]
+If $uv\ge0$ the difference helps. If $uv<0$, then $|uv|P\le2\eta(B_++D_-)$ since
+$B_++D_-\ge(1-\eta)P(|u|+|v|)$. Thus
+\begin{equation}\label{eq:rectangle}
+ P-m\ge (1-2\eta)B_++M_0-10M_1.
+\end{equation}
+
+\subsection{Selecting one end of an interblock crossing}\label{sec:orientation}
+
+Assign crossing incidences injectively at each vertex to base places (up to
+$d_i=k_v(s_i)_+$ at that vertex) and hole places (one per incident hole). For $d_i>0$
+retain the base places only at vertices with $m_v\le\alpha d_i$. The discarded base
+incidences total at most $4\alpha B_++2M_1/\alpha$. Indeed, the vertices on clean
+holes account for at most $3\alpha/(1-\eta)$ of the base places in each part. At
+every other discarded vertex, $d_i<m_v/\alpha$ and all its holes are nonclean, with
+at most $2M_1$ such incidences in total. Ignore nonclean hole places in selecting
+mates.
+
+In an auxiliary multigraph make one vertex for each clean hole, one for each retained
+base part and one per cycle for its interblock crossings. Assign all unclassified
+ends individual dummy vertices. Make one edge per interblock crossing and orient
+these edges with indegrees within $1/2$ of half the degree, by joining odd vertices
+in pairs, orienting Euler tours and deleting the added edges. Select the incoming
+end. For crossings to $Z$ select the block end. At each clean hole there are at most
+two assigned incidences. If both are interblock the balanced orientation selects one,
+and otherwise at most one is unselected.
+
+For every selected crossing $ux$ assigned to a clean hole $uv$ take a distinct
+ordinary mate $vz$ with $z$ nonadjacent to $x$. The crossing and its mate are
+compatible by the two missing joins $uv,xz$. The endpoints $u,z$ are on the same
+shore. At least $\tau$ of the part misses $x$. Previously used edges at $v$ cost at
+most $2\alpha+\eta$ in normalized units by the initial cap, cap on free choices
+$\lfloor\alpha k_v\rfloor$, and at most $m_v$ forced uses. The missing degree costs
+$\eta$. At most $4M/(\alpha P)$ normalized vertices have exhausted that cap on free
+choices since at most $2M$ mates are chosen. The sum of the costs is below $\tau$.
+Group the crossing with its mate and let $h$ count these mates. The cap on free
+choices here counts only uses as $z$.
+
+\subsection{Pairing crossings when attachments can be large}\label{sec:base}
+
+\begin{lemma}\label{lem:base}
+Consider a base part of full size $N$ before discarding incidences and positive base
+degree $d_i=d$, writing $B_i=Nd$. The full part has $N\ge(1-\eta)P/k_v$ and
+$B_i\ge(1-\eta)b$. Every retained vertex has at most $(1+\alpha)d$ outside neighbors.
+Let $l_i$ count the retained base incidences assigned to crossings in this part. If
+$l_i\ge(1-\tau^2/500)B_i$, the selected ones have at least $\tau^2 B_i/2000$ disjoint
+compatible pairs.
+The pairs can be chosen homogeneous, with both crossings to $Z$
+or both interblock.
+\end{lemma}
+\begin{proof}
+First, any pairwise conflicting subset of the selected incidences has size at most
+$(1-\tau^2/100)B_i$. Suppose it is larger. At all but $\tau N/10$ vertices the subset
+contains at least $(1-\tau/10)d$ incidences, since no vertex supplies more than $d$.
+Call these vertices good and write $X_u$ for their outside endpoints at $u$. For any
+two good vertices $u,v$ at least one of $X_u\subset N_G(v)$ or $X_v\subset N_G(u)$
+holds. Otherwise taking one witness for each failure gives compatible crossings. Thus
+for any fixed good $u$ and every good $v$,
+\[
+ |X_u\setminus N_G(v)|\le(\alpha+\tau/10)d .
+\]
+In the second containment this follows by bounding $|X_u\setminus X_v|$ by
+$|(N_G(u)\setminus C)\setminus X_v|$ where $C$ is the rectangle. Consequently some
+$x\in X_u$ misses at most
+\[
+ N\left(\tau/10+(\alpha+\tau/10)/(1-\tau/10)\right)<\tau P/k_v
+\]
+vertices of the part, by averaging. This contradicts the rectangle hypothesis.
+
+If fewer than $\tau^2 B_i/200$ retained incidences are interblock, at least
+$(1-\tau^2/500-\tau^2/200)B_i$ are selected to $Z$. A maximal pairing among these
+leaves a conflicting subset. Subtracting its bound and dividing by two gives at least
+$0.0015\tau^2B_i$ pairs.
+
+Otherwise at least $\tau^2 B_i/400-1$ selected incidences are interblock. Within
+these a conflicting subset has size at most $10\eta B_i$. Indeed for a fixed $ux$ at
+most $3\eta(P/k_v)d$ have inside vertex adjacent to $x$ and at most
+$(1+\alpha)d\cdot3\eta(P/k_v)$ have outside vertex adjacent to $u$. This counts
+coincidences too. Pairing just the interblock incidences gives at least $(\tau^2
+B_i/400-1-10\eta B_i)/2\ge\tau^2B_i/2000$ pairs by the degree threshold.
+\end{proof}
+
+Choose such pairs in all qualifying parts, and retain a proportion $s$ up to additive
+error three per part and per vertex of $Z$. To justify simultaneous rounding, give
+each pair a variable initially $s$ and constrain its part count and the counts at its
+at most two exterior endpoints. With $j$ fractional variables, keep only constraints
+still having more than three fractional terms. There are fewer than $j$ such
+constraints since each variable occurs at most three times. Move along a nonzero
+vector in their nullspace until a variable becomes integral, keeping all variables in
+$[0,1]$. Once a constraint is dropped it has at most three terms still able to
+change, each by at most one. This proves the stated rounding.
+
+In particular each $z\in Z$ has at most $2s k_z$ incidences in paired crossings. If
+$l$ is the number of retained pairs in the rectangle, then
+\[
+ B_+-\sum_i l_i+l\ \ge\ 10\lambda B_+ .
+\]
+For a qualifying positive part use $s\tau^2 B_i/2000-3\ge10\lambda B_i$. For a
+nonqualifying one use its unassigned places. Each retained pair is a preliminary
+group. Altogether
+\[
+ t-h-l\le M_0+2M_1+4\alpha B_++2M_1/\alpha+(1-10\lambda)B_+ .
+\]
+This counts unselected clean places, nonclean places, discarded base places and
+retained places after pairing. With $n=m-2p-h$, $q\le p+t-l$, \eqref{eq:rectangle}
+implies
+\[
+ P-n-q\ge(10\lambda-4\alpha-2\eta)B_++p-(12+2/\alpha)M_1
+             \ge\lambda W .
+\]
+The last step uses $M_1\le8\eta p/\alpha$ and the chosen powers. Also
+$m\ge(1-\eta)^2P-M$, $h\le2M$, $q\le p+t$, proving the remaining size estimates in
+\eqref{eq:account}. An interblock crossing was selected at just one end. Thus the
+rectangle group assignments never compete for a crossing. Any pairing at another
+block can only decrease the number of groups counted here.
+
+\subsection{Triples, chords and simultaneous partners in cycles}\label{sec:mates}
+
+Number positions modulo eight, with link $i$ from $i$ to $i+1$. The exact identity
+\[
+ 2(2P-T)=P\sum_i(p_i+p_i^0)s_i
+\]
+holds because the two sums separately are $\sum_i p_i-2T/P$ and $4-\sum_i p_i$. Since
+$|p_i-p_i^0|\le\eta$ and $p_i\ge\rho-\eta$, this implies
+\begin{equation}\label{eq:cycle}
+ 2P-m\ge(1-2\eta/\rho)B_+-2M.
+\end{equation}
+Indeed the error from replacing $(p_i+p_i^0)/2$ by $p_i$ is at most
+$(\eta/\rho)(B_++D_-)$ and $D_-\le2M$.
+For later use, the same counting inequality holds for any single
+cycle block with these size and missing-degree tolerances, whether
+or not the attachment hypotheses hold.
+
+At a hole between $0,1$ after rotation, take 100 edge-disjoint triples, each using
+ordinary edges at the hole endpoints on links $7,1$ and an edge on link $4$. The hole
+prevents one join, and the other possible unwanted joins are chords.
+
+At a chord $0,3$ after rotation and reflection take a mate on link $5$. This link
+avoids the intended neighborhoods of both ends. Use fresh ordinary edges throughout.
+
+All crossings not yet grouped start in singleton groups. Let $t_I,t_Z$ count
+crossings to other blocks and to $Z$. If two crossings paired at a rectangle enter
+the same cycle give them no mates there. If $l_0$ counts these pairs, $2l_0\le\lceil
+t_I/2\rceil$ by the cycle orientation.
+
+For every other interblock crossing, normalized to position $0$, give two mates here
+on links $2,5$. These are mutually compatible in the template and avoid the intended
+neighbors of $0$. A paired crossing with the other end in a different cycle has no
+second endpoint in the current cycle. All previously chosen mates in other blocks are
+external and have small attachment into this cycle.
+
+For a crossing from a vertex in position $0$ to $z\in Z$, call an even position full
+for $z$ if it misses fewer than $\tau$ normalized vertices there. If neither $2$ nor
+$6$ is full, give the same two mates, avoiding $z$. Otherwise $4$ is not full by
+hypothesis, and one mate on link $3$ suffices for our count. Write $r$ for the number
+receiving one instead of two. At every $z$ causing a loss, a full part has at least
+$\rho-\eta-\tau\ge\rho/2$ normalized neighbors of $z$. All its incident crossings
+there receive two mates since neither neighboring same-shore position is full. Thus
+at least a $\rho/2$ fraction of the crossings from this $z$ to this block receive two
+mates, as $z$ has total normalized degree at most one. Summing gives
+$r\le(1-\rho/2)t_Z$.
+
+\paragraph{Feasibility of the choices.}
+Limit the free uses of any vertex to $\lfloor\alpha k_v\rfloor$ in these cycle
+constructions. Forced ordinary uses are at most $100\eta k_v$ from the hole triples.
+Total ordinary incidences used are at most $2(300M+J+2t)\le10^5\eta P$, so exhausted
+free vertices cost at most $2\cdot10^5\eta/\alpha$ normalized size. A free endpoint
+can be chosen among at least $\rho-\eta$ initially, or at least $\tau$ when avoiding
+$z$ on a nonfull part. Homogeneity in Lemma~\ref{lem:base} ensures there is no extra
+$Z$ endpoint in a paired group reaching a cycle. Previously used edges at the other
+end cost at most $\alpha+100\eta$, missing edges at most $\eta$, and coincidences and
+undesired joins to at most twelve endpoints other than the specified $z$ cost at most
+$12(3\eta+1/b)$. Their sum with the exhaustion bound is less than $\tau$.
+
+First choose the two edges incident with the ends of the hole, avoiding a chord
+between their free ends. Then choose the third edge one endpoint at a time. For chord
+and crossing mates choose one free endpoint, then its neighbor. Apart from the hole
+itself, every required nonadjacency within the cycle is between positions with no
+intended link. The estimates apply at every choice, also when earlier mates have been
+chosen in another block.
+Process the blocks visited by a group successively, avoiding joins
+to all endpoints already in the group. Two crossings paired at a rectangle may enter
+different cycles. If
+they enter the same cycle they receive no partners there. Otherwise
+the other crossing and any partners already assigned in other blocks
+are exterior to the cycle being processed. These facts give the
+claimed bound of six edges and four blocks per group.
+
+\paragraph{The count.}
+With $W=B_++M$, the number remaining and the group count satisfy
+\[
+ m'=m-300M-J-2(t-2l_0)+r,\qquad q\le100M+J+t-l_0 .
+\]
+By \eqref{eq:cycle},
+\[
+\begin{aligned}
+ 2P-m'-2q &\ge (1-2\eta/\rho)B_++98M-J-2l_0-r\\
+          &\ge (\rho/2-2\eta/\rho)B_++96M-1 .
+\end{aligned}
+\]
+For the second inequality use $J+t_I/2+(1-\rho/2)t_Z\le(1-\rho/2)(2J+t)$ and
+\eqref{eq:budget}.
+
+If $B_+>0$ then $B_+\ge(\rho-\eta)b$ since positive per-vertex deficits are integers.
+If $M>0$ it is at least one. This pays for rounding $n=\lceil m'/2\rceil$ in
+\eqref{eq:account}. When both vanish, \eqref{eq:budget} gives $J=t=D_-=0$ and the
+identity gives $m=2P$.
+
+Also $|T-2P|\le 20\eta P$ by expanding the eight products, so $m'\ge 2P-20\eta
+P-303\cdot100\eta P$, giving $n\ge (1-10\alpha^2)P$. Also $q\le100\cdot100\eta
+P\le3\alpha^2P$ by \eqref{eq:budget}. Omit no units here since $t\le2W$. The
+incidence bound after including crossings and chords is at most
+$3\eta+\alpha+100\eta$ in cycle units, and $3\eta+2\alpha+\eta$ in rectangle units.
+It remains to realize the count $n$ by compatible pairs.
+
+\subsection{Realizing the link counts}\label{sec:pairing}
+
+Using only opposite links would require equality of the remaining
+counts on each opposite pair. One deleted edge can break that
+equality. Allowing distance three as well gives a connected graph
+with an odd cycle, so that only the parity of the total matters.
+
+\begin{lemma}[Pairing on eight links]\label{lem:pairing}
+Suppose the counts $m_i$ of remaining ordinary edges on the links satisfy
+\[
+ |m_i-p_i^0p_{i+1}^0 P|\le \rho^2 P/10^6
+\]
+and each vertex has chord degree at most $\rho^2 k_v/10^4$. Allow arbitrary deletions
+in forming these counts. Then there is a partition into compatible pairs and at most
+one singleton for $P\ge10^8/\rho^2$.
+The singleton, when needed, may be specified before pairing.
+\end{lemma}
+\begin{proof}
+Remove one edge if needed for even total. In the graph on links whose edges join
+distances three and four, put $\lfloor\rho^2 P/10\rfloor$ on every distance-three
+link pair, and the floor of the ideal link count minus twice this number on each
+opposite pair. This is well-defined by opposite equality. The discrepancy vector $z$
+of requested minus obtained degrees has even sum and each coordinate has magnitude at
+most $L=\rho^2P/10^6+2$. The link graph is connected since steps of three generate
+all residues, and has odd cycle $0,3,6,1,4,0$. Use
+\[
+ z=\sum_{i=1}^7 z_i(\mathbf e_i-\mathbf e_0)
+                     +\tfrac12\big(\sum_i z_i\big)\,2\mathbf e_0.
+\]
+An even walk from $i$ to $0$ of length at most twelve exists by appending the odd
+cycle to a path of length at most seven if needed. Alternating signs starting with
+plus on its successive edge incidence vectors give $\mathbf e_i-\mathbf e_0$ by
+cancellation at each intermediate visit. The analogous signed sum on the odd cycle
+gives $2\mathbf e_0$. Each entry changes by at most $12(7+4)L<\rho^2 P/100$. Thus all
+pair counts remain at least $\rho^2P/20$.
+
+Split each link into groups of those sizes. For each required pair of groups the two
+links have no intended joins. A given edge excludes at most $2\rho^2P/10^4$ partners
+through chords by summing degree bounds at chord neighbors. Both sides have degree
+above half the common size. A subset of at most half has enough neighbors by the
+degree bound and any larger subset sees the whole other side. Lemma~\ref{lem:hall}
+gives the matching.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:groups}]
+After the choices of Section~\ref{sec:mates}, the deviation at
+each link is at most $10^5\eta P+1$ by \eqref{eq:budget}, and each
+chord degree is at most $3\eta k_v$. Lemma~\ref{lem:pairing}
+therefore realizes all the required units. The rectangle counts
+were proved in Sections~\ref{sec:rectangles}--\ref{sec:base}.
+\end{proof}
+
+\subsection{Protecting positions for a prescribed exterior color}\label{sec:avoid}
+
+\begin{lemma}\label{lem:avoid}
+In Proposition~\ref{prop:groups} we can arrange that in each cycle
+at least $\tau^6P/400$ units avoid all joins to a specified set of
+vertices of $Z$. This holds simultaneously for every singleton, the
+ends of every edge of $G[Z]$, and the two exterior endpoints of
+every retained pair of crossings at a rectangle.
+\end{lemma}
+\begin{proof}
+Only vertices with neighbors in the cycle need be considered. There are at most $5P$
+such vertices by \eqref{eq:budget}, giving at most $5P+25P^2$ tests after dropping
+irrelevant endpoints.
+We may include a possible singleton among the removals when counting
+choices, and select the pairs during the proof of Lemma~\ref{lem:pairing}.
+
+On the center shore there are two opposite parts each having at least $\tau$
+normalized vertices missing the tested outside leaf or leaves. With two such leaves
+this follows from the hypothesis on their union, since the tested block is a cycle
+and the two crossings were paired at a rectangle. With one leaf, if no opposite pair
+of nonfull parts existed then some part from each of the two opposite pairs would be
+full, giving two full parts at distance two. With none, use any opposite pair. The
+leaf shore has the identical conclusion by applying the hypothesis to the tested
+outside centers, or using arbitrary opposite parts when none are tested. An opposite
+pair of center parts has all four leaf positions among its neighbors. Choosing a
+center part and an adjacent leaf part among the four selected parts gives opposite
+links on which at least $\tau^2P$ intended pairs avoid the joins. Each link still has
+at least $(\tau^2-10^5\eta)P-1$ such edges after the removals by
+Section~\ref{sec:mates} and \eqref{eq:budget}.
+
+After computing link pair counts but before splitting links, realize $j=\lfloor\tau^2
+P/8\rfloor$ pairs for each of the four opposite link pairs. This is below the count
+there since the initial opposite count was at least $0.8\rho^2 P-1$ and its change
+less than $\rho^2P/100$.
+
+At each step choose uniformly among remaining edges of one link, then uniformly among
+compatible remaining edges of its opposite. For each test using these links, even
+after earlier draws at least $\tau^2P/2$ favorable first choices remain. For each
+favorable first edge at least $\tau^2P/2$ favorable partners remain, losing at most
+$6\eta P$ to chords. Each denominator is at most $2P$. Thus conditional success
+probability is at least $\tau^4/16$ at each step. For the success count $S$ and
+$q_0=\tau^4/16$, iterating conditional negative exponential moments gives
+\[
+ \E[2^{-S}]\le(1-q_0/2)^j,\qquad
+ \Pr(S<j q_0/2)\le\exp(-j q_0/8)
+\]
+using $\log 2\le3/4$. Since $j\ge\tau^2P/9$ for large bounds, $jq_0/2\ge\tau^6
+P/288$. A union bound works over all tests within this block, and choices can be made
+separately at all blocks. Split the remaining edges according to the remaining counts
+and apply Lemma~\ref{lem:hall} as in Lemma~\ref{lem:pairing}. The reduced opposite
+counts still exceed $\rho^2P/20$ since $\tau<\rho/10$. This proves the avoidance
+guarantee.
+\end{proof}
+
+\section{Assigning the common palette}\label{sec:assign}
+
+Fix the groups and units of Proposition~\ref{prop:groups}, using
+Lemma~\ref{lem:avoid}. Each block will ultimately receive $n$ distinct
+colors for its $n$ units. Think of the allowed assignments as a
+bipartite graph between units and colors. Every unit loses only a
+small fraction of the colors. Some individual colors, however, may
+be forbidden on almost all units. The point of the four stages is
+to retain a positive fraction of positions for each color we keep.
+
+\subsection{Four successive choices}\label{sec:stages}
+
+Begin with the coloring of $G[Z]$ in Lemma~\ref{lem:first} using $\fl{(1-g)P}$
+colors. Then color preliminary groups using all $P$ names. Require different names
+for conflicts and for groups meeting the same block. The next three stages in order
+consist of groups with two endpoints in $Z$, groups with one endpoint $z\in Z$ with
+$d_{\rm out}(z)<g k_z/4$, and the rest. Here $d_{\rm out}$ counts all neighbors in
+blocks. Two-endpoint groups consist of a homogeneous pair of crossings and their $Z$
+endpoints are distinct on the same shore. In the final stage there is at most one $Z$
+endpoint per group.
+
+In each preliminary stage take a uniformly random proper assignment to the current
+groups consistent with the stages already fixed. We verify a surplus of at least
+$gP/100$ names even if all other objects of the same stage have been fixed properly.
+At a block endpoint the preliminary conflicts via its neighbors in blocks cost at
+most $10\alpha P$ and all conflicts via neighbors in $Z$ at most $3\eta P$. At a $Z$
+endpoint conflicts via neighbors in blocks cost at most $10\alpha P$. Common-block
+exclusions cost at most $12\alpha^2P$. Altogether these charges are below $gP/100$ by
+the twelve-endpoint bound. It remains to count conflicts through $Z$ neighbors of $Z$
+endpoints.
+\begin{itemize}
+\item For paired crossings, the first stage has used at most $(1-g)P$ names in total,
+and groups in the current stage cost at most $4sP$ through the two endpoints by
+thinning.
+\item For one low-attachment endpoint the first stage again costs at most $(1-g)P$.
+Earlier pairs cost at most $2sP$ and groups with low endpoints at most $gP/4$ by
+their defining degree bound.
+\item For one remaining endpoint use the total degrees of its $Z$ neighbors over all
+stages, at most $(1-g/4)P$. With no such endpoint this charge is zero.
+\end{itemize}
+These estimates prove the surplus and hence existence by greedy coloring. Given all
+other objects a single group's marginal on any name is at most $100/(gP)$ by
+uniformity. Given fewer assignments the same follows by averaging over extendible
+completions. The chain rule yields the required joint bound of Lemma~\ref{lem:load},
+also under arbitrary extendible conditioning outside a test.
+
+\subsection{The available positions for each color}\label{sec:columns}
+
+At a block $C$ call endpoints of nonomitted main units normal for the following
+count. For $z\in Z$ let $m_z$ count neighbors among these vertices, and give each
+object weight $\sum_z m_z/k_z$ over its endpoints in $Z$. An occurrence accounts for
+at most $(m_z/k_z)P$ units through those neighbors. Every $z$ is used at most $k_z$
+times over all stages. Hence the total weight is at most $\sum m_z\le3W$, and per
+name at most $3W/b$ since at most one edge of that color meets each $z$. This
+verifies all small-budget cases in Section~\ref{sec:load}. Apply Lemma~\ref{lem:load}
+at each stage before fixing it. At the first stage use the unconditional bound
+\eqref{eq:spread} together with the star failure events. At each later stage the
+prescription bound holds even given an extendible coloring off the tested objects.
+Thus avoiding nonneighbor events preserves the required probability bound by
+averaging. Section~\ref{sec:load} and Lemma~\ref{lem:lll} give simultaneous success.
+
+Discard at most $\lambda W/2$ bad names at each block. Delete also the $q$ direct
+group colors.
+
+Preliminary incidences through other blocks require a separate count. Each crossing
+from a normal vertex to another block accounts for at most $10\alpha P$ unit-name
+prohibitions. Multiply the degree bound at its inside end by the preliminary
+incidence bound at the other. Thus discard at most $30\alpha W/r_0<\lambda W/2$
+additional names to keep this source below $r_0P$ per column. There are no such
+prohibitions when $W=0$. We can choose any $n$ remaining names by \eqref{eq:account}.
+
+For each chosen name at most one object through $Z$ requires special treatment. In a
+rectangle, if it is a $Z$ edge, its two endpoints lie on opposite shores. At least
+$\tau$ of each part avoids the corresponding endpoint. If it is a pair of crossings,
+its common rectangle must be different from $C$ since direct colors were removed. The
+hypothesis on the union of neighborhoods gives at least $\tau$ of the relevant part
+avoiding both. One endpoint alone has the same bound. Thus at least $\tau^2 P$
+intended pairs avoid the object, using $1-\eta\ge\tau$ on an unrestricted shore. Lose
+at most $M+2p+h$ to holes and preliminary edges (use $h=0$ at the cap), and at most
+$10\alpha P$ to omitted units. In a cycle the avoidance guarantee of
+Lemma~\ref{lem:avoid} gives at least $\tau^6P/400$ units missing the object.
+
+In both cases after allowing $10r_0P$ more for the remaining exterior weight and
+$r_0P$ through other blocks, every column has at least
+\begin{equation}\label{eq:column}
+                           \delta P,\qquad \delta=\tau^6/1000,
+\end{equation}
+allowed units. The inequalities follow from \eqref{eq:budget}, \eqref{eq:account} and
+$\alpha<10^{-8}r_0^2$. Each unit in the array loses at most $12\eta P$ of the chosen
+names since only outside neighbors of its at most four endpoints can cause additional
+prohibitions. The same count bounds conflicting main units in other blocks.
+
+\subsection{Switching between allowed bijections}\label{sec:switch}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+The allowed array has a perfect matching by Lemma~\ref{lem:hall}. Any nonempty subset
+of at most $n-12\eta P$ units has that many neighbors by the bound at each unit. A
+larger subset meets every column by \eqref{eq:column}.
+
+Choose independent uniform allowed bijections at the blocks. For two conflicting
+units in different blocks forbid any prescription of a common chosen name to both.
+Join events sharing a unit or a block-name position.
+
+For any event conditional on avoiding any set of nonneighbors its probability is at
+most $4/(\delta P)^2$. In a bijection realizing its prescription at a block, swap the
+target unit with a unit allowed to receive the prescribed color and whose present
+color is allowed at the target. At least $\delta P-12\eta P\ge\delta P/2$ choices
+work, including a possible identity swap. Do this in both blocks. Every newly created
+assignment uses a target unit or a prescribed color there, so cannot create a
+nonneighbor event. The two resulting bijections determine both swaps by locating the
+prescribed colors. Thus the images of all realization-choice pairs are distinct
+within the conditioning space, proving the bound.
+
+One unit occurs in at most $12\eta P^2$ events, and one block-name position occurs in
+at most $12\eta P^2$ by summing over the units there. An event has four positions.
+Therefore
+\[
+ 4(48\eta P^2+1)\,4/(\delta P)^2<1.
+\]
+Lemma~\ref{lem:lll} completes the assignment. Direct colors protected all internal
+interactions with preliminary groups, and every other possible host conflict has been
+counted. The combined coloring is strong in $G$ and uses at most $P$ colors.
+\end{proof}
+
+\section{Arbitrary lists inside a cycle}\label{sec:listscycle}
+
+Two compatible edges can share a color whenever their lists
+intersect. For three compatible edges, pairwise intersections give
+no such guarantee. For example, with $A_1,A_2,A_3$ disjoint of
+equal size, the three unions $A_1\cup A_2,A_2\cup A_3,A_3\cup A_1$
+have empty common intersection. Moreover, using one color on a
+pair decreases the number of remaining edges by two and the
+guaranteed list length by one. This operation alone cannot remove
+a positive excess over twice the list length.
+
+\begin{lemma}[Lists on pairs]\label{lem:listpairs}
+If a set of edges partitions into at most $k$ compatible pairs or
+singletons, lists of size at least $k$ suffice for a strong coloring
+of these edges in the host.
+\end{lemma}
+\begin{proof}
+Process the pairs successively. If the two current lists intersect,
+use a common color and remove it from every other list. Otherwise
+skip the pair. After $j$ successes at most $k-j$ parts and at most
+$2(k-j)$ edges remain. Every remaining list has at least $k-j$ colors.
+A larger family of edges contains a whole skipped pair, and its
+two lists are still disjoint. Their union has at least $2(k-j)$
+colors. Lemma~\ref{lem:hall} gives distinct representatives for
+all remaining edges.
+\end{proof}
+
+For this section define
+\begin{equation}\label{eq:parameters}
+\begin{gathered}
+ u=\rho/1000,\quad \xi=u^{16},\quad \delta=\xi^2/8,\quad
+ \ell=\delta u^4/100,\\
+ \nu=\delta\ell/8,\qquad p=\nu^2,\qquad \eta_*=\nu^{10}.
+\end{gathered}
+\end{equation}
+
+\begin{lemma}[Cycle with a residual budget]\label{lem:listcycle}
+Let $C$ be a cycle block of error at most $\eta_*$ and minimum
+ideal size $\rho$. Let $M$ count its holes and $N$ its internal
+edges, including chords. If
+\[
+ (1-\eta_*)P\le k\le P,\qquad N\le2k+10M,
+\]
+then arbitrary lists of length $k$ on the internal edges suffice
+for all sufficiently large $\min(a,b)$ depending only on $\rho$.
+\end{lemma}
+
+We prove the lemma in the next two subsections. Truncate longer
+lists to $k$. Require $\min(a,b)\ge\eta_*^{-3}$ and increase the
+threshold for the concentration estimates below. Write $m$ for
+the number of ordinary edges and $J$ for the number of chords,
+so $N=m+J$. Inequalities \eqref{eq:budget} and \eqref{eq:cycle} give
+\begin{equation}\label{eq:count}
+ N\le 2P+3M,\quad |m-2P|\le 100\eta_* P,\quad J\le100\eta_* P.
+\end{equation}
+In fact $J\le B_+/2+M$ and $2\eta_*/\rho<1/2$, so $m+J\le
+2P-(1/2-2\eta_*/\rho)B_++3M$. The bound on $m$ also follows by expanding the eight
+products and subtracting the holes. Each ordinary link count differs from its ideal
+by at most $10\eta_* P$ by expanding its product and bounding its missing count by
+$M\le5\eta_* P/2$.
+
+Every chord has a distinct compatible ordinary mate available greedily even if $u^4P$
+other edges are forbidden beforehand. Use the link $5$ for a chord $0,3$. Each
+endpoint excludes at most $3\eta_* P$ edges there by chords, and at least
+$(\rho^2-10\eta_*)P$ edges existed there. Previously taken mates cost at most $J$.
+
+\subsection{Concentration around one palette}\label{sec:concentrated}
+
+Suppose some $k$-set $U$ satisfies $|L_i\setminus U|\le \xi P$ for all but at most
+$\xi P$ ordinary edges. Call any edge, including a chord, exceptional if
+$|L_i\setminus U|>P/10$, and let $h$ count them. Thus $h\le2\xi P$. Total incidence
+outside $U$ in all lists is at most $5\xi P^2$ since good ordinary edges contribute
+at most $3\xi P^2$, the others and chords at most $2\xi P^2$.
+
+At most $5\xi P/u^6$ outside names occur in more than $u^6P$ lists. Give the
+exceptional edges distinct outside names avoiding those frequent names. At each step
+$P/10-5\xi P/u^6-2\xi P>0$ choices remain. Delete those $h$ names everywhere. Summed
+over the other edges the loss is at most $hu^6P$.
+
+On the original ordinary edges, plan $100M$ disjoint triples as in
+Section~\ref{sec:mates} at the holes. For these triples set the cap on free uses to
+$\lfloor u^5 k_v\rfloor$. Total such incidences are at most $600M$, excluding at most
+$1200M/(u^5P)$ normalized vertices by exhaustion. The forced uses are at most
+$100\eta_* k_v$. The exclusion bound of Section~\ref{sec:mates} with this cap is
+below $\rho/2$. Thus even adjacent holes may be treated.
+
+Each exceptional edge destroys at most one planned triple. Color the $t$ surviving
+triples with distinct common names from $U$, deleting their names from all other
+edges. Indeed each member misses at most $P/10$ of $U$, so each intersection starts
+with at least $k-3P/10$ and fewer than $100M$ names were used previously. We have
+\[
+ t\ge\max(0,100M-h),\qquad t+h\ge100M .
+\]
+In particular an empty three-way intersection in the original lists poses no
+difficulty in this case. At least one of its edges was exceptional. Here $t$ is a
+count of triples within the block.
+
+Pair every remaining chord as above, avoiding the removed edges. Apply
+Lemma~\ref{lem:pairing} to the remaining ordinary edges. Link count discrepancies are
+at most $10\eta_* P+h+300M+J<u^4P<\rho^2 P/10^6$. In total there remain $N-h-3t$
+edges with a pair partition and possibly a singleton.
+
+If there is a singleton, we may choose its identity among ordinary edges before the
+pairing lemma. When $h>0$, at most $10u^6P$ edges lost more than $h/10$ names to the
+exceptional colors by the incidence bound. Choose a singleton, if needed, avoiding
+them because more than $P$ ordinary edges remain before pairing. When $h=0$ no edge
+has such loss.
+
+Before the final Hall test, color every pair containing one of the high-loss edges by
+a distinct common name in $U$, deleting the name everywhere else. This is possible
+since the intersection starts with at least $k-2P/10$ and $t+10u^6P<k-2P/10$. Write
+$j$ for the number of these pairs. Every remaining edge has at least $k-t-j-h/10$
+names. Subtracting the remaining edge count from twice this lower bound gives
+\[
+ 2(k-t-j-h/10)-(N-h-3t-2j)
+   =2k-N+t+4h/5\ge -10M+t+4h/5\ge0 .
+\]
+The last inequality uses $t+h\ge100M$. Since the lengths are
+integers, each is at least half the remaining count rounded up.
+Lemma~\ref{lem:listpairs} applies also when the singleton is present.
+
+\subsection{Dispersed lists and a coupling on pairs}\label{sec:dispersed}
+
+In the remaining case, for every $k$-set $U$ more than $\xi P$ ordinary edges have
+$|L_i\setminus U|>\xi P$. For a name $c$ write $D_c$ for the number of ordinary edges
+missing $c$ and call it scarce if $D_c\ge \delta P$. For any ordinary edge $i$,
+\[
+ \sum_{c\in L_i}D_c=\sum_{j\ {\rm ordinary}}|L_i\setminus L_j|>\xi^2P^2 .
+\]
+Apply the assumption to $U=L_i$ and use equal list sizes for the equality of the two
+set-difference sizes. There are $k\le P$ terms on the left. Each term is at most
+$3P$, so more than $\delta P$ names of $L_i$ are scarce. Otherwise the sum is at most
+$4\delta P^2<\xi^2P^2$.
+
+\begin{lemma}\label{lem:demand}
+For every color there is a distribution on compatible sets of at most two ordinary
+edges listing it. At a scarce name the inclusion probability of each listing edge is
+at least $(1+\ell)/P$. At other names it is at least $(1-100\eta_*)/P$. All inclusion
+probabilities are at most $2/P$.
+\end{lemma}
+\begin{proof}
+Initially permit nonlisting edges as well. Give each edge a demand $q_i$ in units of
+$1/P$. At a scarce name take $1+\ell$ on listing edges and $1-8\ell/\delta$ on the
+others. Otherwise take $1-100\eta_*$ throughout. These numbers lie in $[1/2,2]$. In
+the scarce case the total demand is at most
+\[
+ m+3\ell P-8\ell P\le2P+(100\eta_*-5\ell)P\le2P.
+\]
+In the other case $(2+100\eta_*)(1-100\eta_*)\le2$. The sum $Q_j$ of demands on each
+link differs from its ideal count by at most $(10\eta_*+16\ell/\delta)P<u^4P$ since
+each link has at most $2P$ edges and $100\eta_*\le 8\ell/\delta$.
+
+Use the incidence correction of Lemma~\ref{lem:pairing} over the reals, with initial
+counts $\rho^2 P/10$ at distance three and ideal count minus twice that at distance
+four, with no floors or singleton. The alternating walks require no parity
+restriction over the reals. The changes cost at most $132u^4P<\rho^2P/100$. This
+gives positive counts $b_{jk}$ with $\sum_{k'\sim j}b_{jk'}=Q_j$. Choose a link pair
+$jk$ with probability $b_{jk}/P$, leaving the unused probability empty since
+$\sum_{j<k} b_{jk}=\sum_i q_i/2\le P$.
+
+For this pair couple the two endpoint draws, with probabilities $q_i/Q_j$ at edges of
+link $j$ and $q_i/Q_k$ at edges of link $k$, to use only compatible partners. Each
+edge excludes at most $6\eta_* P$ partners whose total probability is at most
+$12\eta_* P/((\rho^2-u^4)P)<1/2$ on the other side. For any nonempty family of
+probability at most half, one edge sees at least half the other mass. For a larger
+family every opposite edge has a neighbor in it by the reverse bound. These are
+precisely the weighted Hall inequalities.
+
+For rational probabilities, replace each edge by its mass times a common denominator
+in clones and apply Lemma~\ref{lem:hall}, since all clones of an edge have the same
+neighbors. For real probabilities approximate the prescribed masses by positive
+rational probability vectors retaining the strict one-half bounds on forbidden mass,
+use the clone argument and take a convergent subsequence of the finite coupling
+arrays. Their limit has the specified marginals and still vanishes on forbidden
+pairs. For an edge $i$ on link $j$ the marginal is $\sum_{k'\sim
+j}(b_{jk'}/P)(q_i/Q_j)=q_i/P$, where adjacency refers to the link graph. Drop
+nonlisting draws without changing the others.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:listcycle}]
+Independently for every name activate the distribution in Lemma~\ref{lem:demand} with
+probability $p$, taking the empty outcome otherwise. Let $X$ be the sum of sizes of
+proposed sets, $Y$ the sum over edges of the number of unordered pairs of proposals
+there, and $H_i$ the number of activated names in list $i$ including empty proposals
+and including chord lists. For each ordinary edge the expected number of proposals
+$\mu_i$ satisfies
+\[
+ p(1+7\nu)\le p\big((1-100\eta_*)k/P+\delta\ell\big)\le \mu_i\le 2p .
+\]
+Indeed, more than $\delta P$ of the colors on the edge give the increased
+demand, and $k/P\ge1-\eta_*$.
+Thus $\E X\ge (2-100\eta_*)Pp(1+7\nu)\ge2Pp(1+6\nu)$ and $\E X\le6Pp$. Since
+independent summands take values in $[0,2]$, $\operatorname{Var}X\le2\E X\le12Pp$.
+Also $\E Y\le 3P(2p)^2/2=6Pp^2$ by independence across names. We can realize
+\begin{equation}\label{eq:dispersion}
+\begin{gathered}
+ 2Pp(1+5\nu)\le X\le 8Pp,\qquad Y\le Pp\nu,\\
+ H_i\le Pp(1+\nu)\quad\text{for every edge}.
+\end{gathered}
+\end{equation}
+To verify \eqref{eq:dispersion}, the two $X$ failures together have probability at
+most $12Pp/(2Pp\nu)^2$ by Chebyshev. The $Y$ failure has probability at most
+$6p/\nu=6\nu$ by Markov. Each $H_i$ is dominated by a binomial variable of mean $Pp$,
+by adding $P-k$ independent trials. Its upper tail is at most $\exp(-Pp\nu^2/3)$ by
+bounding its exponential moment by $\exp(Pp(e^t-1))$ at $t=\log(1+\nu)$ and
+integrating $\log(1+x)\ge x-x^2/2$ from zero to $\nu\le1$. The sum of these bounds,
+using at most $3P$ edges, is below one for large $P$.
+
+Keep one proposal per hit edge, using its proposed name. Each name still serves a
+compatible subset, and the number colored is at least $X-Y$ since $j-1\le\binom j2$
+for $j\ge1$. Delete all activated names from uncolored lists. Remaining list lengths
+are at least $k-Pp(1+\nu)$ and the number remaining is at most
+\[
+ 2k+10M-2Pp(1+5\nu)+Pp\nu\le2(k-Pp(1+\nu))
+\]
+because $10M\le 1000\eta_* P<7Pp\nu$. The number of edges already
+colored is at most $8Pp$. Take distinct chord mates and apply
+Lemma~\ref{lem:pairing}, since $10\eta_* P+8Pp+J<u^4P$. The remaining
+lists have at least half the remaining edge count rounded up.
+Lemma~\ref{lem:listpairs} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle}]
+Take the tolerance $\eta_*$ of \eqref{eq:parameters} and $k=P$.
+The first inequality of \eqref{eq:count} implies the hypothesis of
+Lemma~\ref{lem:listcycle}. Distinct components have no conflicts
+between them, so we may color them separately.
+\end{proof}
+
+\section{Lists on the boundary and completion}\label{sec:boundary}
+
+The preliminary coloring of the exterior must leave room at stars whose neighbors in
+$Z$ may jointly have almost $P$ incident edges. Leaving the same colors unused
+everywhere is unnecessary. We prove a simultaneous lower bound for each specified
+crossing list.
+If we draw a single random injection at each center, the resulting
+concentration exponent can be only of order $b$. That would not
+control a dependency degree polynomial in an arbitrarily large $a$.
+We therefore separate the choices within each star into independent
+smaller injections.
+
+\subsection{Splitting the stars}\label{sec:bins}
+
+Assume $a\ge b$. Use the offers of Theorem~\ref{thm:gap} on
+$G[Z]$, independently for every distinct list color. Take the
+initial shortening $g$ and margin $\beta$ of Section~\ref{sec:first},
+so lists of length $\fl{(1-g)P}$ give expected totals at least
+$1+3\beta$. By \eqref{eq:chernoff} and Lemma~\ref{lem:lll} fix
+one realization with all totals at least $1+2\beta$. Divide the
+offers of each edge by its total, using zero off its list. At a
+star write $q_{ic}$ for the probability at edge $i$ of color $c$.
+The entries are at most $M/a$ for an offer constant $M=M(\eps)$
+and the column sums are at most $1-c_0$, where
+$c_0=2\beta/(1+2\beta)$.
+
+At each center divide its edges and its names into $L_0=\lfloor\sqrt a\rfloor$ bins,
+independently assigning a uniform bin to each edge and a uniform bin to each distinct
+name there. We can do this so that, writing $A_0=a/L_0$,
+\begin{itemize}
+\item each bin has at most $2A_0$ edges,
+\item for every edge, its mass in every name bin is at least $(1-c_0/4)/L_0$,
+\item for every name, its column mass in every bin of edges is at most $(1-c_0/2)/L_0$.
+\end{itemize}
+
+For the second bound scale entries by $a/M$ into $[0,1]$. Their thinned sum has mean
+$A_0/M$ and the negative exponential chord bound gives failure at most $\exp(-c_0^2
+A_0/(32M))$. For the third the scaled mean is at most $(1-c_0)A_0/M$. At parameter
+$c_0/4$, use $e^t-1\le t+t^2$ for $0\le t\le1/4$ in the positive exponential chord
+bound. The exponent is at most
+\[
+ \big[-(c_0/4)(c_0/2)+(c_0/4)^2\big] A_0/M=-c_0^2 A_0/(16M).
+\]
+The edge count with mean at most $A_0$ exceeds $2A_0$ with probability at most
+$\exp(-3A_0/16)$ by the same bound at $1/4$. There are at most $aP$ distinct names at
+a center, so a union bound works there. Fix the bins separately for every center.
+
+Retain only entries matching the bin of the edge, and rescale the remaining entries
+for each edge to sum to one. Column sums are at most $(1-c_0/2)/(1-c_0/4)\le1-c_0/4$,
+and entries at most $2M/A_0$. The insertion and avoidance estimates of
+Lemma~\ref{lem:injection} apply with the integer bound $\lceil 2A_0\rceil$ and cap
+constant $6M$.
+
+Draw independent weighted injections at all center-bin pairs. Different bins at one
+star have disjoint names, and different stars retain the original compatibility of
+positive offers. This gives a proper coloring for every outcome. In particular the
+fixed offer realization has removed the long-range effects of reusing a color name.
+
+\subsection{Colors absent from a neighborhood}\label{sec:unused}
+
+\begin{lemma}\label{lem:bins}
+There exists $\omega=\omega(\eps)>0$ such that we can choose
+the injections to have the following property. For every crossing
+$vz$ with $z\in Z$, at least $\omega P$ colors of its specified
+list of length at least $3P/4$ are absent from the edges of $G[Z]$
+incident to $N(z)\cap Z$.
+\end{lemma}
+\begin{proof}
+At a crossing from a block vertex $v$ to $z\in Z$ let $S_z$ be all edges of $G[Z]$
+incident to $N_G(z)\cap Z$. Then $|S_z|\le P$. Consider its crossing list. For a name
+in it, let $p_j$ be the probability of being used in $S_z$ by bin $j$, over all
+center-bin pairs. We have $1-p_j\ge\kappa$ by Lemma~\ref{lem:injection} applied with
+the bin parameters. Over all names of this list the sum of $\sum_j p_j$ is at most
+$P$ by counting edges. At least $P/2$ names thus have $\sum_j p_j\le4$. For each such
+name,
+\[
+ \prod_j(1-p_j)\ge \exp(-4/\kappa)
+\]
+by independence and $-\log(1-x)\le x/(1-x)$. The expected number unused is at least
+$2\omega P$, where $\omega=\exp(-4/\kappa)/4$.
+
+Changing the injection in one bin changes the unused count by at most the number
+$n_j$ of its edges in $S_z$. With the other names fixed, the extra number of distinct
+names contributed ranges from zero to $n_j$. We have $\sum n_j^2\le 2A_0P$. The
+failure probability for having fewer than $\omega P$ unused is at most
+$\exp(-\omega^2 P/A_0)$.
+
+To see the bounded-difference inequality used here, expose the independent bins in
+turn. Each change of conditional expectation is centered and lies in an interval of
+length at most $n_j$. For a centered variable in an interval of length $h$ the
+logarithm of its exponential moment at $t$ is bounded by $t^2 h^2/8$. The first two
+initial values (function and derivative) are zero, and the second derivative is the
+variance under exponential reweighting, at most $h^2/4$ by comparison with the
+midpoint. Iterate conditionally and optimize at $4\omega P/\sum n_j^2$ for the
+negative tail. A zero sum means no failure. Since $P/A_0=bL_0$, the exponent
+dominates every fixed multiple of $\log a$. Each test uses only independent bins at
+stars within distance two of $z$. The number of nearby crossing tests is polynomial
+in $a$. Lemma~\ref{lem:lll} gives simultaneous success.
+\end{proof}
+
+\subsection{Ordering the crossings}\label{sec:ordercross}
+
+\begin{proof}[Proof of Theorem~\ref{thm:list}]
+Take $0<\zeta<\min(g,1/8,\omega/16)$. On $G[Z]$ truncate the
+lists to the length for $g$ and apply Lemma~\ref{lem:bins} to the
+actual crossing lists of length $\fl{(1-\zeta)P}$.
+Now take $\eta$ small enough that $20\eta<\omega/8$. Process crossings to $Z$ by
+increasing $d_{\rm out}(z)/k_z$, breaking ties arbitrarily, then the interblock
+crossings.
+
+At an edge $vz$ let $x=d_{\rm out}(z)/k_z$. Via the neighbors of $v$ the cost is at
+most $6\eta P$ because neighbor vertices in its own block have at most $3\eta$ of
+their degree bounds already colored, and outside neighbors use at most $3\eta$ of the
+neighbor set. Via block neighbors of $z$ the cost is at most $3\eta P$. There are at
+most $(1-x)k_z$ neighbors of $z$ in $Z$, so they cost at most $(1-x)P$ colors by
+total degrees. Alternatively, at each such neighbor $w$, the number of earlier
+crossings is at most $x k_w$ by the ordering. They remove at most $xP$ of the $\omega
+P$ colors guaranteed by Lemma~\ref{lem:bins}.
+
+For $x\ge\omega/2$ the first count leaves at least $(\omega/2-\zeta)P-1$ before the
+$9\eta P$ cost, and for smaller $x$ the second leaves at least $\omega P/2$. Both
+suffice. An interblock crossing has the two $6\eta P$ costs only. This proves the
+exterior claim for an arbitrary alphabet.
+
+For the completion assertion start with $P$ colors on the list of
+every edge. Retain full lists on internal edges and first color
+the support just treated. Restore blocks in any order. At an internal edge $uv$ at
+most $t$ colors are lost to crossings incident with its block. All other earlier
+conflicts use outside neighbors of $u$ or $v$, so the cost is at most $d_v k_u+d_u
+k_v$. This leaves the $k$ in \eqref{eq:k}, with $k\ge(1-106\eta)P$ by
+\eqref{eq:budget}.
+For rectangles use Lemma~\ref{lem:listpairs}. For cycles choose
+$\eta$ small enough also to have $106\eta\le\eta_*$ in
+\eqref{eq:parameters}. Then $(1-\eta_*)P\le k\le P$ and the
+assumed edge count gives Lemma~\ref{lem:listcycle}. Each application
+respects all earlier colors, proving the assertion.
+\end{proof}
+
+\section{Scope, parameter order and exact obstructions}\label{sec:limits}
+
+The unrestricted \BQ\ conjecture and its list variant remain open,
+even for $a=b$ and in the bounded-ratio regime. None of the
+examples below is a counterexample to either conjecture. They
+distinguish a coloring of a support from a coloring of that support
+which can be extended.
+
+\subsection{Order of the parameters}
+
+\begin{itemize}
+\item In Theorem~\ref{thm:host} fix $\eps,\sigma$ independently.
+The block error may be $\sigma/100$ before the saving is known.
+After the completion tolerance choose $C$, the truncation radius,
+the bit noise, the palette saving and finally the degree threshold.
+Corollary~\ref{cor:extract} first fixes a rectangle tolerance $e$,
+then the cycle cutoff $e/4$, then a smaller cycle tolerance $f$,
+and uses $\eps=f$. Proposition~\ref{prop:cutoff} shows why the
+reverse comparison, a rectangle tolerance $\rho_0/4$ for all
+cycles below cutoff $\rho_0$, fails already for $d=9/100,t=1/2$.
+\item In Theorem~\ref{thm:ordinary} fix $\rho,\tau,\eps$, then the
+remainder offer parameters and $g$, then $s,\lambda,r_0,K_1,K_2$,
+then $\alpha$, then $\eta\le\alpha^{10}$, then the degree threshold.
+In particular $2K_2\alpha^2<1/4$ is required after $K_2$ is known.
+\item Theorem~\ref{thm:cycle} uses just $\rho$, followed by
+$u,\xi,\delta,\ell,\nu,p,\eta_*$ in \eqref{eq:parameters}, then the
+degree threshold. No exterior saving enters.
+\item In Theorem~\ref{thm:list} take $\eps,\rho$ first. The initial
+list margin and offer cap, the injection and bin constants, and
+then $\omega,\zeta$ depend only on $\eps$. The block tolerance
+must satisfy both $20\eta<\omega/8$ and $106\eta\le\eta_*$.
+Choose the degree threshold last.
+\end{itemize}
+
+Trimming an $\eps$-copy gives error of order $\sqrt\eps$. Our estimates do not show
+that this error is small enough compared with the saving at that
+same $\eps$. Decreasing the extraction tolerance changes the exclusion
+hypothesis on the remainder. Even on a complete rectangle of sizes
+$1-u,1-v$ with $u,v\ge0$, the internal edge count leaves
+$(u+v-uv)P$ colors and the degree bounds allow $(u+v-2uv)P$
+crossings. At saturation, paying separately for the crossings
+leaves only $uvP$ colors before any other exterior losses.
+
+\subsection{One vertex meeting two rectangles}\label{sec:onehub}
+
+Let $a=b=n$ be even. Take two disjoint boxes
+$C_i=K_{n-1,n}$, with center sets $A_i$ and leaf sets $B_i$,
+and add a center $x$ joined to half of each $B_i$.
+Its $n$ edges can use distinct colors. In each box use the other
+$n(n-1)$ colors bijectively. There is no join between edges in the
+two boxes. For large $n$ this partition meets Theorem~\ref{thm:ordinary}
+for any fixed admissible $\rho,\tau$ and small fixed $\eps$.
+
+It is instructive to see why the same graph resists a requirement
+of uniformly small attachment to individual blocks. Fix $0<\rho\le1/2$,
+$0<\eta<\rho/100$ and $0<\eps<1/10$. For large $n$ there is no
+partition into such $\eta$-blocks with minimum ideal cycle size
+$\rho$ and copy-free remainder in which every remainder vertex
+sees less than $1/4$ of each block in its opposite shore. Indeed
+each block vertex needs at least $(1-3\eta)n$ internal neighbors.
+A leaf in a block forces at least $(1-3\eta)n-1$ of its ordinary
+centers into it, and an ordinary center forces at least
+$(1-3\eta)n$ leaves. No vertex of that box can then be left outside,
+whether in the remainder or in another block. A whole box in the
+remainder would give an $\eps$-rectangle. Both boxes must therefore
+be in blocks and $x$ must be in each of those blocks.
+
+A single rectangle is too small. In a cycle each center part
+contains ordinary centers, since $(\rho-\eta)n>1$. Ordinary centers
+of different boxes have disjoint neighborhoods, so cannot occupy
+the same part or consecutive center parts. In the latter case they
+would both see all but $\eta n$ vertices of a common leaf part
+of size at least $(\rho-\eta)n$. Going around the cycle forces
+one box throughout, a contradiction. In the other direction,
+taking $n$ such boxes and one neighbor of $x$ in each gives
+normalized attachment $1/n$ to each box and total attachment one.
+
+\subsection{Two shared hubs}\label{sec:twohubs}
+
+\begin{proposition}[Conservation of repeated colors]\label{prop:hubs}
+Add to the two boxes and the hub $x$ of Section~\ref{sec:onehub}
+a second center $x'$ joined to the complementary half of each
+$B_i$. Fix any strong coloring of the crossings in the host from
+a common palette of $n^2$ colors. Write $l_i$ for the number of
+colors used twice on crossings into $C_i$. Extension to a strong
+coloring of both boxes from this palette is possible if and only if
+\begin{equation}\label{eq:conserve}
+                             l_1=l_2.
+\end{equation}
+A discrepancy of one can prevent extension with only $2n-1$
+colors used on the crossings.
+\end{proposition}
+\begin{proof}
+Every boundary color occurs at most once at each hub. A color
+doubled in one box is therefore absent from the crossings of the
+other. Fix $\{i,j\}=\{1,2\}$. In $C_i$ all $n-l_i$ direct colors
+are forbidden everywhere by completeness. The $l_j$ doubled
+colors of $C_j$ are also forbidden everywhere, since every
+leaf of $C_i$ sees a hub using that color. Each remaining color
+either is unused or occurs just once at the other box, forbidding
+it on exactly one half of $B_i$ in the latter case. Thus the
+union of residual lists in $C_i$ has size
+\[
+ n^2-(n-l_i)-l_j=n(n-1)+l_i-l_j .
+\]
+The internal edges form a clique in the conflict graph. Applying
+the necessary part of Lemma~\ref{lem:hall} to both cliques gives
+\eqref{eq:conserve}.
+
+At equality a subset of edges meeting both halves sees the whole
+union. A subset confined to one half has at most $n(n-1)/2$ edges
+and, if nonempty, sees at least $n(n-1)-n/2$ colors, since at most
+$n/2$ additional colors occur at the offending hub in the other box.
+This suffices for Hall's inequalities. No join connects the two
+internal cliques in the host. For the last assertion use one color
+twice in the first box, once at each hub, and use new distinct
+colors on all other crossings. The two equal-colored edges are
+compatible because the hub neighborhoods are disjoint. The second
+box has deficiency one.
+\end{proof}
+
+Giving all crossings distinct colors yields an extension. The
+two hubs separately miss half of each leaf part but together miss
+none. The graph itself is an alternating cycle blow-up with two
+opposite singleton parts, of normalized size $1/n$. This also
+explains why Theorem~\ref{thm:cycle} with fixed $\rho$ does not
+resolve this extension question.
+
+\subsection{Further constraints on precolorings}\label{sec:frozen}
+
+\paragraph{A crossing with no color left.}
+For $a,b\ge4$ take $K_{b-3,a}$ and join one leaf $v$ to three new centers
+$w_1,w_2,w_3$. Include $w_1$ among the centers of a disjoint exterior $K_{b,a-1}$ and
+give each of $w_2,w_3$ a private star of $a-1$ leaves. Each center and leaf satisfies
+its degree bound. In the induced exterior use distinct colors on the complete
+component and run cyclically through the palette on the two private stars, starting
+just after those complete-component colors. The three components have no mutual joins
+between their edges, including in the host. Every exterior edge conflicts with $vw_1$
+and there are
+\[
+                         (a-1)b+2(a-1)
+\]
+of them. Exactly $\max(0,b-2(a-1))$ names survive. The first failure as $b$ decreases
+occurs at $b=2a-2$.
+
+For an extendible choice, give each private star $a-1$ names already used by the
+complete component. Use three fresh names on the crossings, possible since $b\ge4$.
+In the original box the $b-3$ internal edges at $v$ can use names avoiding those
+three and the union of the exterior star colors at the three centers, of size at most
+$2(a-1)$ if the two private stars use the same names. This is possible since
+$P-3-2(a-1)\ge b-3$. Give the other $(b-3)(a-1)$ edges distinct unused names avoiding
+the three crossing colors. The available count is at least
+$P-3-(b-3)=P-b\ge(b-3)(a-1)$. They have no further exterior conflicts.
+
+\paragraph{A rectangle with four stars.}
+For odd $n\ge5$ take $K_{n-1,n-1}$, divide each part in half,
+and give each half a separate common outside neighbor. Complete
+these four stars to degree $n$ with private neighbors. Denote the
+color sets of the two stars attached to the center halves by
+$S_1,S_2$ and those of the other two by $T_1,T_2$. Write $D$
+for the union of all colors on the crossings. In any strong
+precoloring of the stars the residual list in cell $(i,j)$ is
+exactly
+\[
+ L_{ij}=[n^2]\setminus(D\cup S_i\cup T_j).
+\]
+Indeed every crossing sees the whole box, and a private edge
+sees the internal edges incident with the half attached to its
+star. A complete extension criterion is therefore
+\[
+ \left|\bigcup_{(i,j)\in I}L_{ij}\right|
+    \ge |I|(n-1)^2/4
+ \quad\text{for every }I\subseteq\{1,2\}^2 .
+\]
+This follows from Lemma~\ref{lem:hall} since all edges of a cell
+have the same list and the entire box is a conflict clique.
+
+When $S_1=S_2$ and $T_1=T_2$ are disjoint $n$-sets, the coloring
+is proper and the residual union has size $(n-1)^2-1$.
+Changing one private color on just one star to a fresh color gives
+two distinct residual sets of size $(n-1)^2-1$. Every proper subset
+of the clique satisfies Hall by one list, and the whole clique
+satisfies it by their union. Alternatively, use a common private
+color at all four stars, with no other overlap between the two
+sides and the two stars on each side still using identical sets.
+This leaves $(n-1)^2$ colors throughout. In general $D$ must be
+included in the cell formula. With all $4n$ star colors distinct,
+each cell loses $2n+(n-1)$ colors, since the two other half-stars
+contribute $n-1$ further crossing colors.
+
+\section{Finite computational verification}\label{sec:verification}
+
+Two standalone Python programs use only the standard library, with
+integer and exact rational arithmetic. The first,
+\nolinkurl{verify_bq_stability.py}, tests 441 alternating templates,
+ordered slot assignments, additions, promotion probabilities,
+root-measure identities, bit likelihoods, incidence corrections and
+explicit colorings. The count of slot outputs counts executions on
+specified finite inputs. The cycle schedules have no primary
+additions, and a separate example exercises that rule.
+
+The second, \nolinkurl{verify_bq_exact_blocks.py}, checks 50 choices
+of the two hub counts, the minimum missing count in
+Proposition~\ref{prop:cutoff}, 36 chord list colorings, 1296 small
+list families, weighted injection sums and restricted bijections.
+It checks actual colorings of examples with 96 and 95 edges at
+$P=36$, the latter with a chord. The programs include respectively
+62 and 68 named negative controls, 130 in total, which reject
+specified changes to the examples or identities.
+
+These are finite regression checks. They do not determine the
+stability constants, verify all list assignments or constitute a
+machine-checked formalization of the asymptotic theorems. The
+limiting arguments, balancing, probability estimates and general
+extension arguments are proved in the text.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the
+mathematical framework and proof strategy, and take responsibility for
+the content of the paper. An AI assistant (Antigravity) contributed to
+proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{aw} E. Adnan and R. Wang,
+Strong edge coloring of bipartite graphs with restricted Ore-degree.
+\arx{2612.15484v1} (2026).
+
+\bibitem{bbh} J. Bensmail, M. Bonamy and H. Hocquard,
+Strong edge coloring sparse graphs.
+\emph{Electron. Notes Discrete Math.} \textbf{49} (2015), 773--778.
+\doi{10.1016/j.endm.2015.06.104}.
+
+\bibitem{blv} J. Bensmail, A. Lagoutte and P. Valicov,
+Strong edge-coloring of $(3,\Delta)$-bipartite graphs.
+\emph{Discrete Math.} \textbf{339} (2016), no.~1, 391--398.
+\doi{10.1016/j.disc.2015.08.026}.
+
+\bibitem{bq} R. A. Brualdi and J. J. Quinn Massey,
+Incidence and strong edge colorings of graphs.
+\emph{Discrete Math.} \textbf{122} (1993), nos.~1--3, 51--58.
+\doi{10.1016/0012-365X(93)90286-3}.
+
+\bibitem{dhjkv} E. Davey, E. Hurley, R. de Joannis de Verclos,
+R. J. Kang and J. Volec, Strong edge-colouring via local flag algebras.
+\arx{2607.17421v1} (2026).
+
+\bibitem{el} P. Erd\H{o}s and L. Lov\'asz,
+Problems and results on $3$-chromatic hypergraphs and some related
+questions. In \emph{Infinite and Finite Sets}, Vol.~II,
+Colloq. Math. Soc. J\'anos Bolyai \textbf{10}, North-Holland,
+Amsterdam, 1975, 609--627.
+
+\bibitem{fgst} R. J. Faudree, A. Gy\'arf\'as, R. H. Schelp and Zs. Tuza,
+Induced matchings in bipartite graphs.
+\emph{Discrete Math.} \textbf{78} (1989), nos.~1--2, 83--87.
+\doi{10.1016/0012-365X(89)90163-5}.
+
+\bibitem{fgst2} R. J. Faudree, R. H. Schelp, A. Gy\'arf\'as and Zs. Tuza,
+The strong chromatic index of graphs.
+\emph{Ars Combin.} \textbf{29B} (1990), 205--211.
+
+\bibitem{hall} P. Hall, On representatives of subsets.
+\emph{J. London Math. Soc.} \textbf{10} (1935), no.~1, 26--30.
+\doi{10.1112/jlms/s1-10.37.26}.
+
+\bibitem{hyy} Y. Hao, T. Yang and X. Yu,
+Strong chromatic index of bipartite graphs.
+\arx{2606.23824v2} (2026).
+
+\bibitem{hyz} M. Huang, G. Yu and X. Zhou,
+The strong chromatic index of $(3,\Delta)$-bipartite graphs.
+\emph{Discrete Math.} \textbf{340} (2017), no.~5, 1143--1149.
+\doi{10.1016/j.disc.2016.10.016}.
+
+\bibitem{lf} X. Lu and Y.-D. Feng,
+Compatibility bounds for strong edge-colouring of bipartite graphs.
+\arx{2612.09046v1} (2026).
+
+\bibitem{lyz} R. Luo, G. Yu and X. Zhou,
+The \BQ\ conjecture on strong edge-coloring holds fractionally and
+asymptotically. \arx{2611.10883v1} (2026).
+
+\bibitem{nak} K. Nakprasit,
+A note on the strong chromatic index of bipartite graphs.
+\emph{Discrete Math.} \textbf{308} (2008), no.~16, 3726--3728.
+\doi{10.1016/j.disc.2007.07.034}.
+
+\bibitem{asym} Q. Peng and P. Wu, Sharp asymptotic list strong edge
+coloring of bipartite graphs. Preprint, December 2026.
+\url{https://github.com/zxcipo753/asymptotic-list-brualdi-quinn}.
+
+\bibitem{pwl} Q. Peng and P. Wu, The list \EN\ conjecture for large
+Ore-degree. Zenodo preprint, December 2026.
+\doi{10.5281/zenodo.25129906}.
+
+\bibitem{pwd} Q. Peng and P. Wu, The correspondence \EN\ conjecture
+for large Ore-degree: exact parity-sharp DP-strong edge coloring of
+loopless multigraphs. Zenodo preprint, December 2026.
+\doi{10.5281/zenodo.25133485}.
+\end{thebibliography}
+\end{document}
